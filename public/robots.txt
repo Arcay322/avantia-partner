@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://avantiapartner.es/sitemap-index.xml
+Sitemap: https://www.avantiapartner.es/sitemap-index.xml

@@ -2,13 +2,13 @@
   "brand": {
     "name": "Avantia.Partner",
     "legalName": "Avantia.Partner",
-    "phoneDisplay": "600 000 000",
-    "phoneHref": "+34600000000",
-    "whatsappNumber": "34600000000",
+    "phoneDisplay": "640 80 14 13",
+    "phoneHref": "+34640801413",
+    "whatsappNumber": "34640801413",
     "whatsappPrefill": "Hola Avantia.Partner, me gustaría recibir información sin compromiso.",
-    "email": "contacto@avantiapartner.es",
+    "email": "administracion@avantiapartner.es",
     "location": "Operamos desde Valencia para toda España.",
-    "siteUrl": "https://avantiapartner.es",
+    "siteUrl": "https://www.avantiapartner.es",
     "taxId": "[PENDIENTE CIF/NIF]",
     "address": "[PENDIENTE DIRECCIÓN FISCAL, VALENCIA]"
   },

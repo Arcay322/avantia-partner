@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://avantiapartner.es',
+  site: 'https://www.avantiapartner.es',
   compressHTML: true,
   integrations: [sitemap()],
   vite: {

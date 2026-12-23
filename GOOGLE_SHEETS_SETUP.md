@@ -48,7 +48,7 @@ function doPost(e) {
     // OPCIONAL: Descomenta estas líneas si también quieres recibir un email por cada lead
     /*
     MailApp.sendEmail({
-      to: "tu-correo@dominio.es",
+      to: "administracion@avantiapartner.es",
       subject: "Nueva propuesta Avantia.Partner — " + (data.negocio || data.nombre),
       body:
         "Nombre: " + (data.nombre || "") + "\n" +
