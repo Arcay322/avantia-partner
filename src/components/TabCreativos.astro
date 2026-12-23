@@ -1,0 +1,93 @@
+---
+import { Image } from 'astro:assets';
+import showcaseImage from '../assets/publicidad-visual.jpg';
+---
+
+<div id="tab-creativos" class="view-panel hidden space-y-8">
+  <div>
+    <button type="button" onclick="switchTab('inicio')" class="inline-flex items-center gap-1.5 text-xs text-brand-muted hover:text-brand-ivory mb-5 transition-colors cursor-pointer">
+      <span>←</span>
+      <span>Volver a Inicio</span>
+    </button>
+
+    <span class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-brand-gold mb-2">
+      SERVICIO 02 · IMAGEN Y VÍDEO
+    </span>
+    <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-brand-ivory leading-tight mb-3">
+      Creativos y producción visual que elevan el valor de tu marca
+    </h1>
+    <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+      Creamos piezas visuales y vídeos dinámicos listos para publicar en Instagram, Facebook, anuncios y tu propia web, partiendo de tu local, tus productos y tu equipo.
+    </p>
+  </div>
+
+  <!-- Imagen de muestra de fotografía comercial aprobada por el cliente -->
+  <div class="card-surface breath-card rounded-2xl overflow-hidden">
+    <Image
+      src={showcaseImage}
+      alt="Fotografías comerciales de producto, gastronomía, interiorismo y cafetería"
+      width={1152}
+      height={864}
+      widths={[480, 768, 1152]}
+      sizes="(max-width: 768px) 100vw, 736px"
+      loading="lazy"
+      class="w-full aspect-[4/3] object-cover"
+    />
+  </div>
+
+  <div class="space-y-4">
+    <div class="card-surface breath-card rounded-2xl p-5 sm:p-6">
+      <span class="font-serif text-xl text-brand-gold font-semibold block mb-2">01</span>
+      <h2 class="font-serif text-2xl font-semibold text-brand-ivory mb-2">
+        Fotografía Comercial y Producto
+      </h2>
+      <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-4">
+        Composiciones cuidadas de tus instalaciones, servicios o catálogo de productos con iluminación y estética coherente con tu posicionamiento.
+      </p>
+      <div class="flex items-center gap-2 text-xs text-brand-ivory/80">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+        <span>Formatos optimizados para web y redes</span>
+      </div>
+    </div>
+
+    <div class="card-surface breath-card rounded-2xl p-5 sm:p-6">
+      <span class="font-serif text-xl text-brand-gold font-semibold block mb-2">02</span>
+      <h2 class="font-serif text-2xl font-semibold text-brand-ivory mb-2">
+        Vídeos Promocionales y Reels
+      </h2>
+      <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-4">
+        Piezas dinámicas en formato vertical y horizontal con ritmo ágil, rotulación limpia y llamadas a la acción diseñadas para retener la atención.
+      </p>
+      <div class="flex items-center gap-2 text-xs text-brand-ivory/80">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+        <span>Guion, edición y montaje incluidos</span>
+      </div>
+    </div>
+
+    <div class="card-surface breath-card rounded-2xl p-5 sm:p-6">
+      <span class="font-serif text-xl text-brand-gold font-semibold block mb-2">03</span>
+      <h2 class="font-serif text-2xl font-semibold text-brand-ivory mb-2">
+        Creatividades para Anuncios
+      </h2>
+      <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-4">
+        Packs de variantes visuales pensadas específicamente para campañas de captación, testando mensajes y ángulos que detienen el scroll.
+      </p>
+      <div class="flex items-center gap-2 text-xs text-brand-ivory/80">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-gold"></span>
+        <span>Orientadas a clic y solicitud de contacto</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-surface breath-card rounded-2xl p-5 sm:p-6 border-brand-gold/25">
+    <h3 class="font-serif text-2xl font-semibold text-brand-ivory mb-2">
+      ¿Necesitas renovar la imagen visual de tu empresa?
+    </h3>
+    <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-4">
+      Preparamos un pack a medida según el tipo de negocio y canales donde quieras destacar.
+    </p>
+    <button type="button" onclick="selectInterestAndScroll('Creativos')" class="px-5 py-3 rounded-xl bg-brand-gold text-brand-bg font-semibold text-xs sm:text-sm hover:brightness-105 transition-all cursor-pointer">
+      Pedir propuesta visual
+    </button>
+  </div>
+</div>

@@ -1,100 +1,59 @@
 ---
-import siteContent from '../data/site-content.json';
-import BrandLogo from './BrandLogo.astro';
+interface Props {
+  isSubpage?: boolean;
+}
 
-const { brand, navigation } = siteContent;
-const whatsappHref = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(brand.whatsappPrefill)}`;
+const { isSubpage = false } = Astro.props;
 ---
 
-<footer class="mt-auto border-t border-white/[0.08] bg-brand-bg pt-12 pb-28 md:pb-12">
-  <div class="mx-auto max-w-5xl px-4 sm:px-6">
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-      <div class="space-y-3">
-        <a href="/" class="inline-flex min-h-11 items-center rounded-lg" aria-label="Avantia.Partner — Inicio">
-          <BrandLogo compact />
-        </a>
-        <p class="max-w-xs text-sm leading-relaxed text-brand-muted">
-          Diseño web a medida, publicidad visual y captación de clientes. {brand.location}
-        </p>
-      </div>
-
-      <nav aria-label="Servicios en pie de página">
-        <h2 class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">Servicios</h2>
-        <ul class="text-sm">
-          {navigation.map((item) => (
-            <li>
-              <a href={item.href} class="inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-
-      <nav aria-label="Información legal">
-        <h2 class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">Legal</h2>
-        <ul class="text-sm">
-          <li>
-            <a href="/aviso-legal" class="inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
-              Aviso legal
-            </a>
-          </li>
-          <li>
-            <a href="/politica-de-privacidad" class="inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
-              Política de privacidad
-            </a>
-          </li>
-          <li>
-            <a href="/politica-de-cookies" class="inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
-              Política de cookies
-            </a>
-          </li>
-          <li>
-            <button
-              type="button"
-              data-open-cookie-settings
-              class="inline-flex min-h-10 cursor-pointer items-center text-left text-brand-muted transition-colors hover:text-brand-ivory"
-            >
-              Configurar cookies
-            </button>
-          </li>
-        </ul>
-      </nav>
-
-      <div>
-        <h2 class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">Contacto</h2>
-        <ul class="text-sm">
-          <li>
-            <a href={`tel:${brand.phoneHref}`} class="tabular-nums inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
-              Tel. {brand.phoneDisplay}
-            </a>
-          </li>
-          <li>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-10 items-center gap-1.5 text-brand-mint underline-offset-4 transition-colors hover:underline"
-            >
-              <span>WhatsApp directo</span>
-              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M7 17 17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
-              <span class="visually-hidden"> (abre en una nueva pestaña)</span>
-            </a>
-          </li>
-          <li>
-            <a href={`mailto:${brand.email}`} class="inline-flex min-h-10 items-center break-all text-brand-muted transition-colors hover:text-brand-ivory">
-              {brand.email}
-            </a>
-          </li>
-        </ul>
+<!-- ===================================================================== -->
+<!-- PIE DE PÁGINA (FOOTER)                                                -->
+<!-- ===================================================================== -->
+<footer class="border-t border-white/[0.08] bg-brand-bg pt-8 pb-28 px-4">
+  <div class="max-w-3xl mx-auto space-y-5">
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="4" width="92" height="92" rx="14" fill="#11242b" stroke="#bfa46f" stroke-width="2.2" />
+          <path d="M17.5 76.5 L42.5 23.5 L61.5 62.5 L55.5 65.5 L42.5 38.5 L24.5 76.5 Z" stroke="#f3f3f6" stroke-width="2.1" stroke-linejoin="round" fill="none" />
+          <path d="M36.5 52.5 L42.5 49.5 L54.5 73.5 L59.5 73.5 L75.5 39.5 L68.5 36.5 L83.5 25.5 L83.5 43.5 L77.5 40.5 L62.5 76.5 L51.5 76.5 Z" stroke="#bfa46f" stroke-width="2.1" stroke-linejoin="round" fill="none" />
+        </svg>
+        <svg class="h-7 w-auto" viewBox="0 0 218 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M4 28 L16 5 L28 28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M35 5 L47 28 L59 5" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M66 28 L78 5 L90 28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M99 28 V5 L119 28 V5" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M128 5 H150 M139 5 V28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M159 5 V28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" />
+          <path d="M168 28 L180 5 L192 28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="98" y="51" text-anchor="middle" fill="#5be3c1" font-family="Inter, sans-serif" font-size="15.5" font-weight="500" letter-spacing="5.5">PARTNER</text>
+        </svg>
+        <span class="text-xs text-brand-muted ml-2">• Todos los derechos reservados</span>
       </div>
     </div>
 
-    <div class="mt-10 border-t border-white/[0.08] pt-6 text-xs text-brand-muted">
-      <p>© {new Date().getFullYear()} {brand.name}. Todos los derechos reservados.</p>
+    <div class="flex flex-wrap items-center gap-4 text-xs text-brand-muted">
+      {isSubpage ? (
+        <>
+          <a href="/?tab=inicio" class="hover:text-brand-ivory transition-colors">Inicio</a>
+          <a href="/?tab=web" class="hover:text-brand-ivory transition-colors">Diseño Web</a>
+          <a href="/?tab=creativos" class="hover:text-brand-ivory transition-colors">Publicidad Visual</a>
+          <a href="/?tab=captacion" class="hover:text-brand-ivory transition-colors">Captación</a>
+        </>
+      ) : (
+        <>
+          <button type="button" onclick="switchTab('inicio')" class="hover:text-brand-ivory transition-colors cursor-pointer">Inicio</button>
+          <button type="button" onclick="switchTab('web')" class="hover:text-brand-ivory transition-colors cursor-pointer">Diseño Web</button>
+          <button type="button" onclick="switchTab('creativos')" class="hover:text-brand-ivory transition-colors cursor-pointer">Publicidad Visual</button>
+          <button type="button" onclick="switchTab('captacion')" class="hover:text-brand-ivory transition-colors cursor-pointer">Captación</button>
+        </>
+      )}
+    </div>
+
+    <div class="flex flex-wrap items-center gap-4 text-[11px] text-brand-muted/80 pt-1">
+      <a href="/aviso-legal" class="hover:text-brand-ivory transition-colors">Aviso legal</a>
+      <a href="/politica-de-privacidad" class="hover:text-brand-ivory transition-colors">Política de privacidad</a>
+      <a href="/politica-de-cookies" class="hover:text-brand-ivory transition-colors">Política de cookies</a>
     </div>
   </div>
 </footer>

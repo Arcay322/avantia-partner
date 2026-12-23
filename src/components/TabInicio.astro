@@ -1,0 +1,166 @@
+---
+---
+
+<div id="tab-inicio" class="view-panel space-y-12">
+  <!-- a) HERO -->
+  <section class="pt-2">
+    <h1 class="font-serif text-[34px] sm:text-5xl font-semibold leading-[1.12] tracking-tight text-brand-ivory mb-4">
+      Todo lo necesario para <span class="text-brand-gold" style="font-family: 'Nunito', sans-serif; font-size: 0.91em; font-weight: 700;">Modernizar</span>, <span class="text-brand-gold italic font-bold underline decoration-brand-gold/80 underline-offset-4">Destacar</span> y <span class="text-brand-gold" style="font-size: 1.24em; line-height: 1.05;">Hacer Crecer</span> tu negocio
+    </h1>
+
+    <p class="text-sm sm:text-base text-brand-muted leading-relaxed mb-6">
+      Agencia de Desarrollo, dedicada al <span class="text-brand-mint">crecimiento de negocios</span>. Especializada en webs rápidas y llamativas, piezas visuales y vídeos a medida para tus redes, y campañas publicitarias que acercan clientes reales a tu negocio. Te asesoramos sin compromiso.
+    </p>
+
+    <div class="space-y-3 mb-7">
+      <button type="button" onclick="scrollToContact()" class="w-full py-3.5 px-5 rounded-xl bg-brand-gold text-brand-bg font-semibold text-sm sm:text-base hover:brightness-105 transition-all cursor-pointer">
+        Pedir mi propuesta
+      </button>
+      <button type="button" onclick="scrollToElement('servicios')" class="w-full py-3.5 px-5 rounded-xl bg-brand-surface border border-white/10 text-brand-ivory font-medium text-sm sm:text-base hover:border-white/25 transition-all cursor-pointer">
+        Ver qué hacemos
+      </button>
+    </div>
+
+    <!-- 3 Acordeones desplegables -->
+    <div class="space-y-2.5">
+      <div class="card-surface breath-card rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleAccordion(this)" class="w-full px-4 py-3.5 flex items-center gap-3 text-left focus:outline-none cursor-pointer">
+          <span class="acc-icon text-brand-gold font-semibold text-base leading-none transition-transform duration-200">+</span>
+          <span class="text-xs sm:text-sm font-medium text-brand-ivory/95 leading-snug">
+            Diseño web a medida con una experiencia llamativa, moderna y fluida
+          </span>
+        </button>
+        <div class="acc-body hidden px-4 pb-4 pl-9 text-xs sm:text-sm text-brand-muted leading-relaxed border-t border-white/[0.05] pt-2.5">
+          Desarrollamos páginas rápidas, adaptadas al móvil desde el primer segundo y con recorridos claros para que quien entra entienda tu propuesta y te contacte sin fricciones.
+        </div>
+      </div>
+
+      <div class="card-surface breath-card rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleAccordion(this)" class="w-full px-4 py-3.5 flex items-center gap-3 text-left focus:outline-none cursor-pointer">
+          <span class="acc-icon text-brand-gold font-semibold text-base leading-none transition-transform duration-200">+</span>
+          <span class="text-xs sm:text-sm font-medium text-brand-ivory/95 leading-snug">
+            Producción visual de alto impacto comercial
+          </span>
+        </button>
+        <div class="acc-body hidden px-4 pb-4 pl-9 text-xs sm:text-sm text-brand-muted leading-relaxed border-t border-white/[0.05] pt-2.5">
+          Creamos fotografías comerciales, reels y creatividades publicitarias partiendo de tu local, tus productos y tu equipo para elevar la percepción de valor de tu marca.
+        </div>
+      </div>
+
+      <div class="card-surface breath-card rounded-2xl overflow-hidden">
+        <button type="button" onclick="toggleAccordion(this)" class="w-full px-4 py-3.5 flex items-center gap-3 text-left focus:outline-none cursor-pointer">
+          <span class="acc-icon text-brand-gold font-semibold text-base leading-none transition-transform duration-200">+</span>
+          <span class="text-xs sm:text-sm font-medium text-brand-ivory/95 leading-snug">
+            Campañas publicitarias para obtener nuevos clientes
+          </span>
+        </button>
+        <div class="acc-body hidden px-4 pb-4 pl-9 text-xs sm:text-sm text-brand-muted leading-relaxed border-t border-white/[0.05] pt-2.5">
+          Activamos campañas segmentadas en Meta enfocadas en tu zona y perfil de cliente ideal para generar un flujo constante de solicitudes cualificadas.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- b) NUESTROS SERVICIOS -->
+  <section id="servicios" class="pt-2">
+    <span class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-brand-gold mb-1.5">
+      NUESTROS SERVICIOS
+    </span>
+    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-brand-ivory mb-5">
+      Qué hacemos por tu negocio
+    </h2>
+
+    <div class="space-y-4">
+      <article onclick="switchTab('web')" class="cursor-pointer card-surface breath-card hover:border-brand-gold/40 rounded-2xl p-5 transition-all group">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-serif text-lg text-brand-gold font-semibold">01</span>
+          <span class="px-3 py-1 rounded-full bg-brand-card border border-white/10 text-xs text-brand-ivory/90 group-hover:border-brand-gold/40 transition-colors">
+            Explorar →
+          </span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-semibold text-brand-ivory mb-2">
+          Diseño Web
+        </h3>
+        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-4">
+          Creamos o modernizamos la web de tu negocio: rápida, clara, con animaciones fluidas y pensada para convertir visitas en contactos.
+        </p>
+        <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs">
+          <span class="text-brand-muted">Landing pages y corporativas</span>
+          <span class="text-brand-gold font-medium">Ver detalle</span>
+        </div>
+      </article>
+
+      <article onclick="switchTab('creativos')" class="cursor-pointer card-surface breath-card hover:border-brand-gold/40 rounded-2xl p-5 transition-all group">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-serif text-lg text-brand-gold font-semibold">02</span>
+          <span class="px-3 py-1 rounded-full bg-brand-card border border-white/10 text-xs text-brand-ivory/90 group-hover:border-brand-gold/40 transition-colors">
+            Explorar →
+          </span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-semibold text-brand-ivory mb-2">
+          Creativos y Producción Visual
+        </h3>
+        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-4">
+          Packs de imágenes y vídeos a medida para tus redes sociales, catálogos y anuncios a partir de tu local, tus productos y tu identidad de marca.
+        </p>
+        <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs">
+          <span class="text-brand-muted">Fotografía, reels y anuncios</span>
+          <span class="text-brand-gold font-medium">Ver detalle</span>
+        </div>
+      </article>
+
+      <article onclick="switchTab('captacion')" class="cursor-pointer card-surface breath-card hover:border-brand-gold/40 rounded-2xl p-5 transition-all group">
+        <div class="flex items-center justify-between mb-3">
+          <span class="font-serif text-lg text-brand-gold font-semibold">03</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-card border border-white/10 text-xs text-brand-ivory/90">
+            <span class="w-1.5 h-1.5 rounded-full bg-brand-mint"></span>
+            Plazas limitadas
+          </span>
+        </div>
+        <h3 class="text-lg sm:text-xl font-semibold text-brand-ivory mb-2">
+          Captación de Clientes
+        </h3>
+        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-4">
+          Campañas segmentadas en Meta para que lleguen solicitudes constantes de clientes interesados a tu negocio. Exclusividad por zona y sector.
+        </p>
+        <div class="pt-3 border-t border-white/[0.07] flex items-center justify-between text-xs">
+          <span class="text-brand-muted">Meta Ads y embudos locales</span>
+          <span class="text-brand-gold font-medium">Ver detalle</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- c) PROCESO SIN FRICCIONES -->
+  <section>
+    <span class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-brand-gold mb-1.5">
+      PROCESO SIN FRICCIONES
+    </span>
+    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-brand-ivory mb-5">
+      Cómo trabajamos
+    </h2>
+
+    <div class="space-y-3">
+      <div class="card-surface breath-card rounded-2xl p-5">
+        <span class="font-serif text-xl text-brand-gold font-semibold block mb-1.5">01</span>
+        <h3 class="text-base font-semibold text-brand-ivory mb-1">Nos cuentas tu negocio</h3>
+        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">Con unas pocas preguntas sabemos qué haces, a quién te diriges y qué quieres destacar.</p>
+      </div>
+      <div class="card-surface breath-card rounded-2xl p-5">
+        <span class="font-serif text-xl text-brand-gold font-semibold block mb-1.5">02</span>
+        <h3 class="text-base font-semibold text-brand-ivory mb-1">Te enseñamos una propuesta</h3>
+        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">Ves cómo quedaría tu proyecto y el enfoque de campaña antes de decidir nada.</p>
+      </div>
+      <div class="card-surface breath-card rounded-2xl p-5">
+        <span class="font-serif text-xl text-brand-gold font-semibold block mb-1.5">03</span>
+        <h3 class="text-base font-semibold text-brand-ivory mb-1">Ajustamos contigo</h3>
+        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">Pulimos textos, imágenes y estructura con cambios incluidos hasta que encaje con tu marca.</p>
+      </div>
+      <div class="card-surface breath-card rounded-2xl p-5">
+        <span class="font-serif text-xl text-brand-gold font-semibold block mb-1.5">04</span>
+        <h3 class="text-base font-semibold text-brand-ivory mb-1">Lo publicamos y te acompañamos</h3>
+        <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">Dejamos todo funcionando y nos encargamos del mantenimiento y gestión.</p>
+      </div>
+    </div>
+  </section>
+</div>

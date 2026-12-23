@@ -1,0 +1,24 @@
+<!-- ===================================================================== -->
+<!-- MODAL PARA POLÍTICA DE PRIVACIDAD                                     -->
+<!-- ===================================================================== -->
+<div
+  id="info-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+  onclick="if (event.target === this) closeModal()"
+  class="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4"
+>
+  <div class="card-surface rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border-white/15">
+    <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+      <h3 id="modal-title" class="font-serif text-2xl font-semibold text-brand-ivory">Información</h3>
+      <button type="button" onclick="closeModal()" aria-label="Cerrar" class="w-8 h-8 rounded-lg bg-brand-bg text-brand-muted hover:text-brand-ivory flex items-center justify-center cursor-pointer">✕</button>
+    </div>
+    <div id="modal-content" class="text-xs sm:text-sm text-brand-muted leading-relaxed space-y-3 max-h-[65vh] overflow-y-auto"></div>
+    <div class="mt-5 pt-3 border-t border-white/10 flex justify-end">
+      <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl bg-brand-gold text-brand-bg font-semibold text-xs cursor-pointer">
+        Cerrar
+      </button>
+    </div>
+  </div>
+</div>

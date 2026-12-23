@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BottomBar from '../components/BottomBar.astro';
 import siteContent from '../data/site-content.json';
 
 const { brand } = siteContent;
@@ -8,47 +11,36 @@ const { brand } = siteContent;
 <Layout
   title={`Política de Cookies | ${brand.name}`}
   description={`Información sobre el uso de cookies técnicas y de medición en ${brand.name}.`}
-  hasContactSection={false}
 >
-  <article class="legal-prose mx-auto max-w-3xl py-2">
-    <a href="/" class="mb-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand-muted no-underline transition-colors hover:text-brand-ivory">
-      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M19 12H5" />
-        <path d="m12 19-7-7 7-7" />
-      </svg>
-      <span>Volver a Inicio</span>
-    </a>
+  <Header isSubpage={true} />
 
-    <h1 class="mb-4 font-serif text-3xl sm:text-5xl font-semibold text-brand-ivory">Política de Cookies</h1>
-    <p class="text-sm text-brand-muted">Última actualización: diciembre de 2026</p>
+  <main class="max-w-3xl mx-auto px-4 pt-8 pb-12">
+    <article class="legal-prose py-2">
+      <a href="/" class="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-brand-muted no-underline transition-colors hover:text-brand-ivory">
+        ← Volver a Inicio
+      </a>
 
-    <h2>1. ¿Qué son las cookies?</h2>
-    <p>
-      Las cookies y tecnologías similares de almacenamiento local son pequeños archivos que se guardan en tu dispositivo al visitar un sitio web para recordar preferencias técnicas y, si lo consientes, medir el rendimiento de campañas publicitarias.
-    </p>
+      <h1 class="mb-3 font-serif text-3xl sm:text-5xl font-semibold text-brand-ivory">Política de Cookies</h1>
+      <p class="text-xs sm:text-sm text-brand-muted">Última actualización: diciembre de 2026</p>
 
-    <h2>2. Tipos de cookies utilizadas</h2>
-    <ul>
-      <li><strong>Cookies técnicas o necesarias:</strong> Permiten recordar tu elección en el aviso de privacidad de cookies (<code>avantia_cookie_consent</code> en <code>localStorage</code>). No requieren consentimiento previo.</li>
-      <li><strong>Cookies publicitarias / de medición (opcionales):</strong> Solo se activan si pulsas <em>Aceptar todas</em>. Se utilizan para medir visitas y envíos de formulario a través de Meta Pixel cuando esté configurado por {brand.legalName}.</li>
-    </ul>
+      <h2>1. ¿Qué son las cookies?</h2>
+      <p>
+        Las cookies y tecnologías similares son pequeños archivos que se guardan en tu dispositivo al visitar un sitio web para permitir su correcto funcionamiento y, en caso de activarse herramientas de analítica o publicidad, medir el rendimiento de campañas.
+      </p>
 
-    <h2>3. Cómo cambiar o retirar tu consentimiento</h2>
-    <p>
-      Puedes modificar tu preferencia en cualquier momento pulsando el botón siguiente o desde la opción <em>Configurar cookies</em> en el pie de página.
-    </p>
+      <h2>2. Tipos de cookies utilizadas</h2>
+      <ul>
+        <li><strong>Cookies técnicas o necesarias:</strong> Imprescindibles para la navegación básica y la seguridad del sitio web.</li>
+        <li><strong>Cookies de medición o publicitarias (si se activan):</strong> Utilizadas únicamente para medir visitas y envíos de formulario mediante herramientas publicitarias configuradas por {brand.legalName}.</li>
+      </ul>
 
-    <button
-      type="button"
-      data-open-cookie-settings
-      class="mt-4 min-h-11 cursor-pointer rounded-xl bg-brand-gold px-5 py-2.5 text-xs font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light"
-    >
-      Abrir configuración de cookies
-    </button>
+      <h2>3. Desactivación desde el navegador</h2>
+      <p>
+        Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las opciones del navegador que utilices (Chrome, Safari, Firefox o Edge).
+      </p>
+    </article>
+  </main>
 
-    <h2>4. Desactivación desde el navegador</h2>
-    <p>
-      También puedes permitir, bloquear o eliminar las cookies instaladas mediante la configuración de las opciones del navegador que utilices (Chrome, Safari, Firefox o Edge).
-    </p>
-  </article>
+  <Footer isSubpage={true} />
+  <BottomBar isSubpage={true} />
 </Layout>

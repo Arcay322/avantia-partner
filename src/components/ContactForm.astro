@@ -1,0 +1,141 @@
+---
+const webhookUrl = import.meta.env.PUBLIC_GOOGLE_SHEETS_WEBHOOK_URL || '';
+---
+
+<!-- =================================================================== -->
+<!-- SECCIÓN COMÚN EN TODAS LAS VISTAS: CONTACTO DIRECTO                 -->
+<!-- =================================================================== -->
+<section id="contacto" class="mt-12 card-surface breath-card rounded-2xl p-5 sm:p-7">
+  <span class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-brand-gold mb-1.5">
+    CONTACTO DIRECTO
+  </span>
+  <h2 class="font-serif text-3xl font-semibold text-brand-ivory mb-1.5">
+    Pide tu propuesta
+  </h2>
+  <p class="text-xs sm:text-sm text-brand-muted mb-5">
+    Cuéntanos tu negocio y te contactamos. Sin compromiso.
+  </p>
+
+  <form
+    id="contact-form"
+    data-webhook-url={webhookUrl}
+    onsubmit="handleFormSubmit(event)"
+    class="space-y-4"
+  >
+    <div>
+      <label for="f-name" class="block text-xs text-brand-ivory/90 mb-1.5">Nombre *</label>
+      <input
+        type="text"
+        id="f-name"
+        name="nombre"
+        required
+        placeholder="Tu nombre"
+        class="w-full px-3.5 py-3 rounded-xl bg-brand-bg border border-white/10 text-sm text-brand-ivory placeholder-brand-muted/50 focus:outline-none focus:border-brand-gold"
+      />
+    </div>
+
+    <div>
+      <label for="f-business" class="block text-xs text-brand-ivory/90 mb-1.5">Tu negocio *</label>
+      <input
+        type="text"
+        id="f-business"
+        name="negocio"
+        required
+        placeholder="Nombre de tu empresa"
+        class="w-full px-3.5 py-3 rounded-xl bg-brand-bg border border-white/10 text-sm text-brand-ivory placeholder-brand-muted/50 focus:outline-none focus:border-brand-gold"
+      />
+    </div>
+
+    <div>
+      <label for="f-phone" class="block text-xs text-brand-ivory/90 mb-1.5">Teléfono *</label>
+      <input
+        type="tel"
+        id="f-phone"
+        name="telefono"
+        required
+        placeholder="600 000 000"
+        class="w-full px-3.5 py-3 rounded-xl bg-brand-bg border border-white/10 text-sm text-brand-ivory placeholder-brand-muted/50 focus:outline-none focus:border-brand-gold"
+      />
+    </div>
+
+    <div>
+      <label for="f-email" class="block text-xs text-brand-ivory/90 mb-1.5">Email (opcional)</label>
+      <input
+        type="email"
+        id="f-email"
+        name="email"
+        placeholder="nombre@tuempresa.com"
+        class="w-full px-3.5 py-3 rounded-xl bg-brand-bg border border-white/10 text-sm text-brand-ivory placeholder-brand-muted/50 focus:outline-none focus:border-brand-gold"
+      />
+    </div>
+
+    <div>
+      <label for="f-web" class="block text-xs text-brand-ivory/90 mb-1.5">Web actual (si la tienes)</label>
+      <input
+        type="text"
+        id="f-web"
+        name="web"
+        placeholder="https://"
+        class="w-full px-3.5 py-3 rounded-xl bg-brand-bg border border-white/10 text-sm text-brand-ivory placeholder-brand-muted/50 focus:outline-none focus:border-brand-gold"
+      />
+    </div>
+
+    <div>
+      <span class="block text-xs text-brand-ivory/90 mb-2">¿Qué te interesa?</span>
+      <div class="flex flex-wrap gap-2" id="interest-group">
+        <button
+          type="button"
+          data-interest="Diseño Web"
+          onclick="toggleInterest(this)"
+          class="interest-pill px-3.5 py-2 rounded-xl bg-brand-bg border border-white/15 text-xs font-medium text-brand-ivory/85 cursor-pointer"
+        >
+          Diseño Web
+        </button>
+        <button
+          type="button"
+          data-interest="Creativos"
+          onclick="toggleInterest(this)"
+          class="interest-pill px-3.5 py-2 rounded-xl bg-brand-bg border border-white/15 text-xs font-medium text-brand-ivory/85 cursor-pointer"
+        >
+          Creativos
+        </button>
+        <button
+          type="button"
+          data-interest="Captación de clientes"
+          onclick="toggleInterest(this)"
+          class="interest-pill px-3.5 py-2 rounded-xl bg-brand-bg border border-white/15 text-xs font-medium text-brand-ivory/85 cursor-pointer"
+        >
+          Captación de clientes
+        </button>
+      </div>
+    </div>
+
+    <label class="flex items-start gap-2.5 pt-1 cursor-pointer">
+      <input
+        type="checkbox"
+        id="f-privacy"
+        required
+        class="mt-0.5 w-4 h-4 rounded border-white/20 bg-brand-bg text-brand-gold focus:ring-brand-gold"
+      />
+      <span class="text-[11px] sm:text-xs text-brand-muted leading-relaxed">
+        Acepto que Avantia Partner, responsable del tratamiento, trate mis datos para contactarme sobre mi solicitud. Más información en nuestra
+        <button type="button" onclick="openModal('privacy')" class="text-brand-gold underline hover:text-brand-ivory cursor-pointer">
+          política de privacidad
+        </button>.
+      </span>
+    </label>
+
+    <button
+      id="contact-submit-btn"
+      type="submit"
+      class="w-full py-3.5 px-5 rounded-xl bg-brand-gold text-brand-bg font-semibold text-sm sm:text-base hover:brightness-105 transition-all cursor-pointer"
+    >
+      Solicitar mi propuesta
+    </button>
+
+    <div id="form-success" class="hidden p-4 rounded-xl bg-brand-mint/15 border border-brand-mint/40 text-xs sm:text-sm text-brand-ivory">
+      <strong class="text-brand-mint block mb-1">Solicitud enviada correctamente</strong>
+      Hemos recibido tus datos. Nos pondremos en contacto contigo muy pronto sin compromiso.
+    </div>
+  </form>
+</section>

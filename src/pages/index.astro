@@ -1,117 +1,439 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import ContactSection from '../components/ContactSection.astro';
+import Header from '../components/Header.astro';
+import TabInicio from '../components/TabInicio.astro';
+import TabWeb from '../components/TabWeb.astro';
+import TabCreativos from '../components/TabCreativos.astro';
+import TabCaptacion from '../components/TabCaptacion.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Footer from '../components/Footer.astro';
+import BottomBar from '../components/BottomBar.astro';
+import InfoModal from '../components/InfoModal.astro';
 import siteContent from '../data/site-content.json';
 
-const { home } = siteContent;
-const { hero, services, process } = home;
+const contactEmail = siteContent.brand.email;
 ---
 
-<Layout title={home.metaTitle} description={home.metaDescription}>
-  <div class="space-y-16 lg:space-y-24">
-    <!-- Hero editorial: 1 solo énfasis itálico + columna lateral sobria de garantías (sin duplicar los servicios de abajo) -->
-    <section class="pt-2 lg:pt-8" aria-labelledby="hero-title">
-      <div class="grid gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:items-end lg:gap-14">
-        <div>
-          <h1
-            id="hero-title"
-            class="mb-5 font-serif text-[2.55rem] sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.06] tracking-[-0.02em] text-brand-ivory"
-          >{hero.titleBefore}<span class="italic text-brand-gold">{hero.titleHighlight}</span>{hero.titleAfter}</h1>
+<Layout>
+  <!-- Barra superior fija de progreso de scroll -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
 
-          <p class="mb-8 max-w-[60ch] text-sm sm:text-base leading-relaxed text-brand-muted">
-            {hero.description}
-          </p>
+  <Header />
 
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <a
-              href="#contacto"
-              class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-gold px-6 py-3.5 text-sm sm:text-base font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light active:scale-[0.99]"
-            >
-              {hero.primaryCta}
-            </a>
-            <a
-              href="#servicios"
-              class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 bg-brand-surface px-6 py-3.5 text-sm sm:text-base font-medium text-brand-ivory transition-colors hover:border-white/30"
-            >
-              {hero.secondaryCta}
-            </a>
-          </div>
-        </div>
+  <main class="max-w-3xl mx-auto px-4 pt-6 pb-12">
+    <TabInicio />
+    <TabWeb />
+    <TabCreativos />
+    <TabCaptacion />
+    <ContactForm />
+  </main>
 
-        <!-- Compromisos del estudio en lista abierta con líneas finas (cero cajas extra) -->
-        <aside class="border-t border-white/12 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8" aria-label="Cómo trabajamos contigo">
-          <ul class="divide-y divide-white/[0.08]">
-            {hero.credibility.map((item) => (
-              <li class="py-3.5 first:pt-0 last:pb-0">
-                <p class="text-sm font-medium text-brand-ivory">{item.title}</p>
-                <p class="mt-0.5 text-xs sm:text-sm leading-relaxed text-brand-muted">{item.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </aside>
-      </div>
-    </section>
+  <Footer />
+  <BottomBar />
+  <InfoModal />
 
-    <!-- Servicios en retícula editorial abierta (sin "sopa de tarjetas" ni numeración decorativa) -->
-    <section id="servicios" class="scroll-mt-24" aria-labelledby="services-title">
-      <h2 id="services-title" class="mb-7 font-serif text-3xl sm:text-4xl font-semibold text-brand-ivory">
-        {services.title}
-      </h2>
+  <script is:inline define:vars={{ contactEmail }}>
+    const TABS = ['inicio', 'web', 'creativos', 'captacion'];
 
-      <div class="grid divide-y divide-white/10 border-y border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
-        {services.items.map((service) => (
-          <a
-            href={service.href}
-            class="group flex flex-col justify-between py-7 transition-colors hover:bg-brand-surface/45 md:px-6 md:first:pl-0 md:last:pr-0"
-          >
-            <div>
-              <div class="mb-4 flex items-center justify-between gap-2">
-                <span class="text-xs text-brand-muted">{service.meta}</span>
-                {service.liveDot && (
-                  <span class="inline-flex items-center gap-1.5 rounded-full border border-brand-mint/30 bg-brand-surface px-2.5 py-0.5 text-[11px] font-medium text-brand-mint">
-                    <span class="h-1.5 w-1.5 rounded-full bg-brand-mint" aria-hidden="true"></span>
-                    {service.badge}
-                  </span>
-                )}
-              </div>
+    /**
+     * Sincroniza el ancho interno de la capa Antes del comparador con el ancho real de su contenedor.
+     */
+    function syncBeforeAfterWidth() {
+      const container = document.getElementById('ba-slider');
+      const beforeInner = document.getElementById('ba-before-inner');
+      if (container && beforeInner && container.clientWidth > 0) {
+        beforeInner.style.width = container.clientWidth + 'px';
+      }
+    }
 
-              <h3 class="mb-2.5 font-serif text-2xl sm:text-[1.75rem] font-semibold leading-tight text-brand-ivory">
-                {service.title}
-              </h3>
-              <p class="text-sm leading-relaxed text-brand-muted">
-                {service.description}
-              </p>
-            </div>
+    /**
+     * Cambia entre las pestañas principales y actualiza el indicador activo.
+     */
+    function switchTab(tabId, shouldScroll = true) {
+      try {
+        const targetTab = TABS.includes(tabId) ? tabId : 'inicio';
 
-            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-gold">
-              <span>Ver detalle</span>
-              <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
+        TABS.forEach(id => {
+          const panel = document.getElementById('tab-' + id);
+          if (panel) {
+            panel.classList.toggle('hidden', id !== targetTab);
+          }
+        });
 
-    <!-- Proceso secuencial en línea temporal tipográfica abierta (orden real 01 -> 04) -->
-    <section aria-labelledby="process-title">
-      <h2 id="process-title" class="mb-7 font-serif text-3xl sm:text-4xl font-semibold text-brand-ivory">
-        {process.title}
-      </h2>
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+          const isCurrent = btn.getAttribute('data-tab') === targetTab;
+          if (isCurrent) {
+            btn.classList.add('bg-brand-card', 'text-brand-ivory', 'border-brand-gold');
+            btn.classList.remove('text-brand-muted', 'border-transparent');
+          } else {
+            btn.classList.remove('bg-brand-card', 'text-brand-ivory', 'border-brand-gold');
+            btn.classList.add('text-brand-muted', 'border-transparent');
+          }
+        });
 
-      <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
-        {process.steps.map((step) => (
-          <li class="border-t border-brand-gold/40 pt-5">
-            <span class="tabular-nums mb-2 block font-serif text-2xl font-semibold text-brand-gold">{step.num}</span>
-            <h3 class="mb-1.5 text-base font-semibold text-brand-ivory">{step.title}</h3>
-            <p class="text-sm leading-relaxed text-brand-muted">{step.description}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
-  </div>
+        if (targetTab === 'web') {
+          syncBeforeAfterWidth();
+        }
 
-  <ContactSection />
+        if (shouldScroll) {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        requestAnimationFrame(() => {
+          if (targetTab === 'web') syncBeforeAfterWidth();
+          updateScrollBreathing();
+          updateScrollProgress();
+        });
+      } catch (err) {
+        console.error('Error al cambiar de pestaña:', err);
+      }
+    }
+
+    /**
+     * Actualiza el porcentaje de la barra dorada superior según la posición del scroll.
+     */
+    function updateScrollProgress() {
+      const bar = document.getElementById('scroll-progress-bar');
+      if (!bar) return;
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      bar.style.width = pct.toFixed(2) + '%';
+    }
+
+    /**
+     * Aplica un efecto sutil de zoom (respiración) a las tarjetas visibles según su cercanía al centro de pantalla.
+     */
+    let breathingTicking = false;
+    function updateScrollBreathing() {
+      const cards = document.querySelectorAll('.breath-card');
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      const viewportCenter = viewportHeight / 2;
+
+      cards.forEach(card => {
+        if (card.offsetParent === null) return;
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.top + rect.height / 2;
+        const distance = Math.abs(viewportCenter - cardCenter);
+        const maxDistance = viewportHeight * 0.62;
+        const proximity = Math.max(0, 1 - distance / maxDistance);
+        const eased = proximity * proximity * (3 - 2 * proximity);
+        const scale = 0.94 + eased * 0.09;
+        const opacity = 0.84 + eased * 0.16;
+
+        card.style.transform = `scale(${scale.toFixed(4)})`;
+        card.style.opacity = opacity.toFixed(3);
+        card.classList.toggle('is-focused', eased > 0.65);
+      });
+
+      breathingTicking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      updateScrollProgress();
+      if (!breathingTicking) {
+        requestAnimationFrame(updateScrollBreathing);
+        breathingTicking = true;
+      }
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      updateScrollProgress();
+      syncBeforeAfterWidth();
+      requestAnimationFrame(updateScrollBreathing);
+    }, { passive: true });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const initialTab = params.get('tab');
+      if (initialTab && TABS.includes(initialTab) && initialTab !== 'inicio') {
+        switchTab(initialTab, false);
+      }
+      updateScrollProgress();
+      syncBeforeAfterWidth();
+      requestAnimationFrame(updateScrollBreathing);
+    });
+
+    window.addEventListener('load', () => {
+      updateScrollProgress();
+      syncBeforeAfterWidth();
+      requestAnimationFrame(updateScrollBreathing);
+    });
+
+    /**
+     * Desplazamiento suave hasta el formulario de contacto.
+     */
+    function scrollToContact() {
+      const el = document.getElementById('contacto');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /**
+     * Desplazamiento suave hasta un bloque específico.
+     */
+    function scrollToElement(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    /**
+     * Marca un interés en el formulario y desplaza la vista hasta él.
+     */
+    function selectInterestAndScroll(interestName) {
+      document.querySelectorAll('.interest-pill').forEach(pill => {
+        if (pill.getAttribute('data-interest') === interestName) {
+          pill.classList.add('active');
+        }
+      });
+      scrollToContact();
+    }
+
+    /**
+     * Alterna el estado activo de los botones de interés del formulario.
+     */
+    function toggleInterest(btn) {
+      btn.classList.toggle('active');
+    }
+
+    /**
+     * Despliega o contrae los acordeones del hero.
+     */
+    function toggleAccordion(btn) {
+      const body = btn.nextElementSibling;
+      const icon = btn.querySelector('.acc-icon');
+      const isHidden = body.classList.contains('hidden');
+
+      if (isHidden) {
+        body.classList.remove('hidden');
+        icon.textContent = '−';
+      } else {
+        body.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    }
+
+    /**
+     * Inicializa el comparador interactivo Antes / Después con soporte táctil y de ratón.
+     */
+    (function initBeforeAfterSlider() {
+      const container = document.getElementById('ba-slider');
+      const beforeLayer = document.getElementById('ba-before');
+      const divider = document.getElementById('ba-divider');
+      if (!container || !beforeLayer || !divider) return;
+
+      let isDragging = false;
+
+      function updatePosition(clientX) {
+        const rect = container.getBoundingClientRect();
+        if (!rect.width) return;
+        let percent = ((clientX - rect.left) / rect.width) * 100;
+        percent = Math.max(8, Math.min(92, percent));
+        beforeLayer.style.width = percent + '%';
+        divider.style.left = percent + '%';
+      }
+
+      container.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        updatePosition(e.clientX);
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        if (!isDragging) return;
+        updatePosition(e.clientX);
+      });
+
+      window.addEventListener('mouseup', () => {
+        isDragging = false;
+      });
+
+      container.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) {
+          isDragging = true;
+          updatePosition(e.touches[0].clientX);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (!isDragging || !e.touches || !e.touches[0]) return;
+        updatePosition(e.touches[0].clientX);
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        isDragging = false;
+      });
+
+      syncBeforeAfterWidth();
+    })();
+
+    /**
+     * Comprobación de disponibilidad por sector y provincia en Captación (DOM seguro sin XSS).
+     */
+    function checkZoneAvailability() {
+      const sectorInput = document.getElementById('excl-sector');
+      const zoneInput = document.getElementById('excl-zone');
+      const resultBox = document.getElementById('excl-result');
+      if (!sectorInput || !zoneInput || !resultBox) return;
+
+      const sector = sectorInput.value.trim();
+      const zone = zoneInput.value.trim();
+      resultBox.textContent = '';
+
+      if (!sector || !zone) {
+        const warning = document.createElement('span');
+        warning.className = 'text-brand-gold font-medium';
+        warning.textContent = 'Indica tu sector y provincia para comprobar disponibilidad.';
+        resultBox.appendChild(warning);
+        resultBox.classList.remove('hidden');
+        return;
+      }
+
+      const heading = document.createElement('div');
+      heading.className = 'font-semibold text-brand-mint mb-1';
+      heading.textContent = `✓ Disponibilidad abierta en ${zone}`;
+
+      const paragraph = document.createElement('p');
+      paragraph.className = 'text-brand-ivory/85 mb-2';
+      paragraph.append('Actualmente queda ');
+      const strongSlots = document.createElement('strong');
+      strongSlots.textContent = '1 plaza disponible';
+      paragraph.append(strongSlots, ' de 3 para el sector ');
+      const strongSector = document.createElement('strong');
+      strongSector.textContent = sector;
+      paragraph.append(strongSector, ' en ');
+      const strongZone = document.createElement('strong');
+      strongZone.textContent = zone;
+      paragraph.append(strongZone, '.');
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'text-brand-gold underline font-medium cursor-pointer';
+      btn.textContent = 'Reservar esta plaza en el formulario ↓';
+      btn.addEventListener('click', () => selectInterestAndScroll('Captación de clientes'));
+
+      resultBox.append(heading, paragraph, btn);
+      resultBox.classList.remove('hidden');
+    }
+
+    /**
+     * Gestiona el envío del formulario de contacto (Google Sheets + Meta Pixel + confirmación).
+     */
+    async function handleFormSubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const submitBtn = document.getElementById('contact-submit-btn');
+      const successBox = document.getElementById('form-success');
+      const webhookUrl = form.dataset.webhookUrl || '';
+
+      const selectedInterests = Array.from(document.querySelectorAll('.interest-pill.active'))
+        .map(p => p.getAttribute('data-interest'))
+        .filter(Boolean);
+
+      const sectorVal = document.getElementById('excl-sector')?.value?.trim() || '';
+      const zoneVal = document.getElementById('excl-zone')?.value?.trim() || '';
+
+      const payload = {
+        fecha: new Date().toISOString(),
+        nombre: document.getElementById('f-name')?.value?.trim() || '',
+        negocio: document.getElementById('f-business')?.value?.trim() || '',
+        telefono: document.getElementById('f-phone')?.value?.trim() || '',
+        email: document.getElementById('f-email')?.value?.trim() || '',
+        web: document.getElementById('f-web')?.value?.trim() || '',
+        intereses: selectedInterests.join(', '),
+        sector: sectorVal,
+        provincia: zoneVal,
+        origen: window.location.href,
+      };
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+      }
+
+      try {
+        if (webhookUrl) {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+        }
+
+        if (typeof window.fbq === 'function') {
+          window.fbq('track', 'Lead', {
+            content_name: payload.intereses || 'Propuesta General',
+          });
+        }
+      } catch (err) {
+        console.error('Error al enviar solicitud:', err);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Solicitar mi propuesta';
+        }
+      }
+
+      if (successBox) {
+        successBox.classList.remove('hidden');
+      }
+      form.reset();
+      document.querySelectorAll('.interest-pill').forEach(p => p.classList.remove('active'));
+    }
+
+    const MODAL_DATA = {
+      privacy: {
+        title: 'Política de Privacidad',
+        html: `
+          <p><strong class="text-brand-ivory">Responsable del tratamiento:</strong> Avantia.Partner.</p>
+          <p><strong class="text-brand-ivory">Finalidad:</strong> Gestionar tu solicitud de información o propuesta comercial y mantener las comunicaciones derivadas de la misma.</p>
+          <p><strong class="text-brand-ivory">Legitimación:</strong> Consentimiento expreso del usuario al enviar el formulario.</p>
+          <p><strong class="text-brand-ivory">Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación, supresión y oposición escribiendo a <a href="mailto:${contactEmail}" class="text-brand-gold underline">${contactEmail}</a>.</p>
+          <p class="pt-1"><a href="/politica-de-privacidad" class="text-brand-mint underline">Leer política de privacidad completa →</a></p>
+        `
+      }
+    };
+
+    /**
+     * Abre el modal informativo de privacidad.
+     */
+    function openModal(key) {
+      const modal = document.getElementById('info-modal');
+      const title = document.getElementById('modal-title');
+      const content = document.getElementById('modal-content');
+      const item = MODAL_DATA[key] || MODAL_DATA.privacy;
+
+      if (!modal || !title || !content) return;
+      title.textContent = item.title;
+      content.innerHTML = item.html;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    /**
+     * Cierra el modal informativo.
+     */
+    function closeModal() {
+      const modal = document.getElementById('info-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    Object.assign(window, {
+      switchTab,
+      scrollToContact,
+      scrollToElement,
+      selectInterestAndScroll,
+      toggleInterest,
+      toggleAccordion,
+      checkZoneAvailability,
+      handleFormSubmit,
+      openModal,
+      closeModal,
+    });
+  </script>
 </Layout>

@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BottomBar from '../components/BottomBar.astro';
 import siteContent from '../data/site-content.json';
 
 const { brand } = siteContent;
@@ -8,50 +11,52 @@ const { brand } = siteContent;
 <Layout
   title={`Aviso Legal | ${brand.name}`}
   description={`Información legal, datos identificativos y condiciones de uso de ${brand.name}.`}
-  hasContactSection={false}
 >
-  <article class="legal-prose mx-auto max-w-3xl py-2">
-    <a href="/" class="mb-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand-muted no-underline transition-colors hover:text-brand-ivory">
-      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M19 12H5" />
-        <path d="m12 19-7-7 7-7" />
-      </svg>
-      <span>Volver a Inicio</span>
-    </a>
+  <Header isSubpage={true} />
 
-    <h1 class="mb-4 font-serif text-3xl sm:text-5xl font-semibold text-brand-ivory">Aviso Legal</h1>
-    <p class="text-sm text-brand-muted">Última actualización: diciembre de 2026</p>
+  <main class="max-w-3xl mx-auto px-4 pt-8 pb-12">
+    <article class="legal-prose py-2">
+      <a href="/" class="mb-6 inline-flex items-center gap-1.5 text-xs font-medium text-brand-muted no-underline transition-colors hover:text-brand-ivory">
+        ← Volver a Inicio
+      </a>
 
-    <h2>1. Datos identificativos</h2>
-    <p>
-      En cumplimiento del deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilitan los siguientes datos:
-    </p>
-    <ul>
-      <li><strong>Titular / Marca comercial:</strong> {brand.legalName}</li>
-      <li><strong>NIF / CIF:</strong> {brand.taxId}</li>
-      <li><strong>Domicilio:</strong> {brand.address}</li>
-      <li><strong>Correo electrónico:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a></li>
-      <li><strong>Teléfono:</strong> {brand.phoneDisplay}</li>
-    </ul>
+      <h1 class="mb-3 font-serif text-3xl sm:text-5xl font-semibold text-brand-ivory">Aviso Legal</h1>
+      <p class="text-xs sm:text-sm text-brand-muted">Última actualización: diciembre de 2026</p>
 
-    <h2>2. Objeto y ámbito de aplicación</h2>
-    <p>
-      El presente sitio web tiene por objeto ofrecer información sobre servicios de diseño web, publicidad visual y campañas de captación de clientes, así como facilitar el contacto comercial con posibles clientes.
-    </p>
+      <h2>1. Datos identificativos</h2>
+      <p>
+        En cumplimiento del deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilitan los siguientes datos:
+      </p>
+      <ul>
+        <li><strong>Titular / Marca comercial:</strong> {brand.legalName}</li>
+        <li><strong>NIF / CIF:</strong> {brand.taxId}</li>
+        <li><strong>Domicilio:</strong> {brand.address}</li>
+        <li><strong>Correo electrónico:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+        <li><strong>Teléfono:</strong> {brand.phoneDisplay}</li>
+      </ul>
 
-    <h2>3. Propiedad intelectual e industrial</h2>
-    <p>
-      Todos los contenidos, textos, logotipos, código fuente, diseño gráfico y elementos audiovisuales de este sitio web pertenecen a {brand.legalName} o a terceros licenciantes y están protegidos por la normativa vigente en materia de propiedad intelectual e industrial.
-    </p>
+      <h2>2. Objeto y ámbito de aplicación</h2>
+      <p>
+        El presente sitio web tiene por objeto ofrecer información sobre servicios de diseño web, publicidad visual y campañas de captación de clientes, así como facilitar el contacto comercial con posibles clientes.
+      </p>
 
-    <h2>4. Responsabilidad y enlaces externos</h2>
-    <p>
-      {brand.legalName} no se hace responsable del uso indebido que terceros realicen de la información publicada ni de los contenidos de sitios web externos enlazados.
-    </p>
+      <h2>3. Propiedad intelectual e industrial</h2>
+      <p>
+        Todos los contenidos, textos, logotipos, código fuente, diseño gráfico y elementos audiovisuales de este sitio web pertenecen a {brand.legalName} o a terceros licenciantes y están protegidos por la normativa vigente en materia de propiedad intelectual e industrial.
+      </p>
 
-    <h2>5. Legislación aplicable</h2>
-    <p>
-      Las presentes condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someterán a los juzgados y tribunales que correspondan conforme a derecho.
-    </p>
-  </article>
+      <h2>4. Responsabilidad y enlaces externos</h2>
+      <p>
+        {brand.legalName} no se hace responsable del uso indebido que terceros realicen de la información publicada ni de los contenidos de sitios web externos enlazados.
+      </p>
+
+      <h2>5. Legislación aplicable</h2>
+      <p>
+        Las presentes condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someterán a los juzgados y tribunales que correspondan conforme a derecho.
+      </p>
+    </article>
+  </main>
+
+  <Footer isSubpage={true} />
+  <BottomBar isSubpage={true} />
 </Layout>

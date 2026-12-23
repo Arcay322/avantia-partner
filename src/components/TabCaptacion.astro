@@ -1,0 +1,84 @@
+---
+---
+
+<div id="tab-captacion" class="view-panel hidden space-y-8">
+  <div>
+    <button type="button" onclick="switchTab('inicio')" class="inline-flex items-center gap-1.5 text-xs text-brand-muted hover:text-brand-ivory mb-5 transition-colors cursor-pointer">
+      <span>←</span>
+      <span>Volver a Inicio</span>
+    </button>
+
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-surface border border-white/10 text-[11px] sm:text-xs text-brand-ivory/90 mb-4">
+      <span class="w-2 h-2 rounded-full bg-brand-mint shrink-0"></span>
+      <span>Exclusividad territorial · Máximo 3 empresas por sector y provincia</span>
+    </div>
+
+    <h1 class="font-serif text-3xl sm:text-4xl font-semibold text-brand-ivory leading-tight mb-3">
+      Captación constante de clientes con <span class="text-brand-gold">campañas en Meta</span>
+    </h1>
+    <p class="text-sm sm:text-base text-brand-muted leading-relaxed">
+      Diseñamos los anuncios, segmentamos a tu cliente ideal en tu zona y dirigimos las solicitudes directamente a tu equipo comercial o teléfono.
+    </p>
+  </div>
+
+  <div class="space-y-4">
+    <div class="card-surface breath-card rounded-2xl p-5 sm:p-6">
+      <span class="font-serif text-xl text-brand-gold font-semibold block mb-2">01</span>
+      <h2 class="text-base sm:text-lg font-semibold text-brand-ivory mb-1.5">
+        Segmentación local y perfil de cliente
+      </h2>
+      <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+        Definimos el radio geográfico exacto y los intereses o necesidades de las personas que realmente pueden contratar tus servicios.
+      </p>
+    </div>
+
+    <div class="card-surface breath-card rounded-2xl p-5 sm:p-6">
+      <span class="font-serif text-xl text-brand-gold font-semibold block mb-2">02</span>
+      <h2 class="text-base sm:text-lg font-semibold text-brand-ivory mb-1.5">
+        Anuncios y página de aterrizaje alineados
+      </h2>
+      <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+        Combinamos creatividades de alto impacto con un recorrido rápido de cualificación para evitar curiosos y priorizar clientes con intención real.
+      </p>
+    </div>
+
+    <div class="card-surface breath-card rounded-2xl p-5 sm:p-6">
+      <span class="font-serif text-xl text-brand-gold font-semibold block mb-2">03</span>
+      <h2 class="text-base sm:text-lg font-semibold text-brand-ivory mb-1.5">
+        Optimización semanal y control de resultados
+      </h2>
+      <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+        Analizamos el coste por solicitud y la calidad de los contactos recibidos para escalar lo que mejor funciona en tu zona.
+      </p>
+    </div>
+  </div>
+
+  <!-- Comprobador interactivo de exclusividad territorial -->
+  <div class="card-surface breath-card rounded-2xl p-5 sm:p-6 border-brand-gold/30">
+    <span class="block text-[11px] font-semibold tracking-[0.18em] uppercase text-brand-gold mb-1.5">
+      CONTROL DE EXCLUSIVIDAD
+    </span>
+    <h3 class="font-serif text-2xl font-semibold text-brand-ivory mb-2">
+      Comprueba disponibilidad en tu zona
+    </h3>
+    <p class="text-xs sm:text-sm text-brand-muted leading-relaxed mb-4">
+      Para no generar competencia entre nuestros propios clientes, limitamos el servicio a un máximo de <strong class="text-brand-ivory font-semibold">3 negocios por sector y provincia</strong>.
+    </p>
+
+    <div class="space-y-3">
+      <div>
+        <label for="excl-sector" class="block text-xs text-brand-ivory/85 mb-1.5">Tu sector o actividad</label>
+        <input type="text" id="excl-sector" placeholder="Ej. Clínica dental, reformas, asesoría..." class="w-full px-3.5 py-3 rounded-xl bg-brand-bg border border-white/10 text-sm text-brand-ivory placeholder-brand-muted/50 focus:outline-none focus:border-brand-gold" />
+      </div>
+      <div>
+        <label for="excl-zone" class="block text-xs text-brand-ivory/85 mb-1.5">Provincia o ciudad</label>
+        <input type="text" id="excl-zone" placeholder="Ej. Madrid, Valencia, Sevilla..." class="w-full px-3.5 py-3 rounded-xl bg-brand-bg border border-white/10 text-sm text-brand-ivory placeholder-brand-muted/50 focus:outline-none focus:border-brand-gold" />
+      </div>
+      <button type="button" onclick="checkZoneAvailability()" class="w-full py-3.5 px-4 rounded-xl bg-brand-gold text-brand-bg font-semibold text-xs sm:text-sm hover:brightness-105 transition-all cursor-pointer">
+        Verificar plazas disponibles
+      </button>
+
+      <div id="excl-result" class="hidden p-3.5 rounded-xl bg-brand-mint/10 border border-brand-mint/35 text-xs text-brand-ivory leading-relaxed"></div>
+    </div>
+  </div>
+</div>
