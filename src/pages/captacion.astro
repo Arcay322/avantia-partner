@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ZoneChecker from '../components/ZoneChecker.astro';
+import ContactSection from '../components/ContactSection.astro';
+import siteContent from '../data/site-content.json';
+
+const { leadGen } = siteContent;
+---
+
+<Layout title={leadGen.metaTitle} description={leadGen.metaDescription}>
+  <div class="space-y-14 lg:space-y-20">
+    <!-- Hero captación -->
+    <section aria-labelledby="leadgen-title">
+      <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-white/12 bg-brand-surface px-3.5 py-1.5 text-xs text-brand-ivory/90">
+        <span class="h-2 w-2 shrink-0 rounded-full bg-brand-mint" aria-hidden="true"></span>
+        <span>{leadGen.badge}</span>
+      </div>
+
+      <h1 id="leadgen-title" class="mb-4 max-w-3xl font-serif text-[2.35rem] sm:text-5xl font-semibold leading-[1.08] tracking-[-0.02em] text-brand-ivory">{leadGen.titleBefore}<span class="italic text-brand-gold">{leadGen.titleHighlight}</span></h1>
+      <p class="max-w-[65ch] text-sm sm:text-base leading-relaxed text-brand-muted">
+        {leadGen.description}
+      </p>
+    </section>
+
+    <!-- 3 Pilares metodológicos en retícula editorial abierta -->
+    <section aria-label="Metodología de captación">
+      <div class="grid divide-y divide-white/10 border-y border-white/10 lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        {leadGen.pillars.map((pillar) => (
+          <article class="py-7 lg:px-7 lg:first:pl-0 lg:last:pr-0">
+            <h2 class="mb-2.5 font-serif text-2xl sm:text-[1.65rem] font-semibold leading-tight text-brand-ivory">
+              {pillar.title}
+            </h2>
+            <p class="text-sm leading-relaxed text-brand-muted">
+              {pillar.description}
+            </p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- Verificación de plaza con selector real de provincias -->
+    <ZoneChecker />
+  </div>
+
+  <ContactSection defaultInterest="Captación de clientes" />
+</Layout>

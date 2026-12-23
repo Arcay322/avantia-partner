@@ -1,0 +1,103 @@
+---
+import siteContent from '../data/site-content.json';
+import BrandLogo from './BrandLogo.astro';
+
+interface Props {
+  hasContactSection?: boolean;
+}
+
+const { hasContactSection = true } = Astro.props;
+const { brand, navigation } = siteContent;
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const contactHref = hasContactSection ? '#contacto' : '/#contacto';
+const isActive = (href: string) =>
+  href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
+---
+
+<header class="sticky top-0 z-40 border-b border-white/[0.08] bg-brand-bg/92 backdrop-blur-md">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <!-- Escritorio (lg+): una sola fila limpia y sobria -->
+    <div class="hidden h-[4.5rem] items-center justify-between gap-6 lg:flex">
+      <a href="/" class="inline-flex min-h-11 items-center rounded-lg focus-visible:outline-offset-4" aria-label="Avantia.Partner — Inicio">
+        <BrandLogo compact />
+      </a>
+
+      <nav class="flex items-center gap-1" aria-label="Navegación principal">
+        {navigation.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'relative inline-flex min-h-11 items-center px-3.5 text-sm font-medium transition-colors',
+                active
+                  ? 'text-brand-ivory after:absolute after:inset-x-3 after:bottom-1.5 after:h-[2px] after:bg-brand-gold'
+                  : 'text-brand-muted hover:text-brand-ivory',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })}
+      </nav>
+
+      <div class="flex shrink-0 items-center gap-3">
+        <a
+          href={`tel:${brand.phoneHref}`}
+          class="tabular-nums inline-flex min-h-11 items-center gap-1.5 px-2.5 text-sm font-medium text-brand-muted transition-colors hover:text-brand-ivory"
+          aria-label={`Llamar al ${brand.phoneDisplay}`}
+        >
+          <svg class="h-4 w-4 shrink-0 text-brand-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+          </svg>
+          <span>{brand.phoneDisplay}</span>
+        </a>
+
+        <a
+          href={contactHref}
+          class="inline-flex min-h-11 items-center rounded-xl bg-brand-gold px-4.5 py-2.5 text-sm font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light active:scale-[0.98]"
+        >
+          Pedir propuesta
+        </a>
+      </div>
+    </div>
+
+    <!-- Móvil y tablet (< lg): marca compacta + pestañas limpias con targets de 44px -->
+    <div class="py-2.5 lg:hidden">
+      <div class="mb-2 flex items-center justify-between gap-3">
+        <a href="/" class="inline-flex min-h-11 items-center rounded-lg focus-visible:outline-offset-4" aria-label="Avantia.Partner — Inicio">
+          <BrandLogo compact />
+        </a>
+
+        <a
+          href={contactHref}
+          class="hidden sm:inline-flex min-h-11 items-center rounded-xl bg-brand-gold px-4 py-2 text-sm font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light"
+        >
+          Pedir propuesta
+        </a>
+      </div>
+
+      <nav class="grid grid-cols-4 gap-1 rounded-xl border border-white/[0.08] bg-brand-surface p-1" aria-label="Navegación principal móvil">
+        {navigation.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'flex min-h-11 items-center justify-center rounded-lg px-1 text-center text-xs font-medium leading-tight transition-colors',
+                active
+                  ? 'bg-brand-card text-brand-ivory ring-1 ring-brand-gold/45'
+                  : 'text-brand-muted hover:text-brand-ivory',
+              ]}
+            >
+              <span class="sm:hidden">{item.shortLabel}</span>
+              <span class="hidden sm:inline">{item.label}</span>
+            </a>
+          );
+        })}
+      </nav>
+    </div>
+  </div>
+</header>

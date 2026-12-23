@@ -1,0 +1,301 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0b1b21;
+  --color-brand-surface: #0f242c;
+  --color-brand-card: #122831;
+  --color-brand-ivory: #F4F4F6;
+  --color-brand-muted: #a3b1b8;
+  --color-brand-gold: #C5A467;
+  --color-brand-gold-light: #dcc08a;
+  --color-brand-mint: #5be3c1;
+  --color-brand-danger: #f87171;
+  --color-brand-danger-soft: #fca5a5;
+  --color-brand-danger-bg: rgba(127, 29, 29, 0.28);
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    background-color: var(--color-brand-bg);
+    scrollbar-color: #244552 var(--color-brand-bg);
+  }
+
+  body {
+    background-color: var(--color-brand-bg);
+    color: var(--color-brand-ivory);
+    font-family: var(--font-sans);
+    min-height: 100svh;
+    overflow-x: clip;
+    caret-color: var(--color-brand-gold);
+    -webkit-tap-highlight-color: transparent;
+    background-image:
+      radial-gradient(ellipse 65% 45% at 12% -5%, color-mix(in srgb, var(--color-brand-gold) 7%, transparent), transparent 65%),
+      radial-gradient(ellipse 55% 40% at 88% 6%, color-mix(in srgb, var(--color-brand-mint) 5%, transparent), transparent 60%);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-gold);
+    color: var(--color-brand-bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-gold);
+    outline-offset: 2px;
+  }
+
+  input,
+  textarea,
+  select {
+    font: inherit;
+    font-size: max(1rem, 1em);
+  }
+
+  select option {
+    background-color: var(--color-brand-surface);
+    color: var(--color-brand-ivory);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Visually hidden utility keeping node in accessibility tree */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.65rem 1rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-brand-gold);
+  color: var(--color-brand-bg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* Clean elevated card surfaces (single elevation mechanism, zero decorative blur on static cards) */
+.card-surface {
+  background-color: var(--color-brand-surface);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.card-surface-featured {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--color-brand-gold) 10%, transparent), var(--color-brand-surface) 48%);
+  border: 1px solid color-mix(in srgb, var(--color-brand-gold) 45%, transparent);
+}
+
+/* Scroll progress bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 60;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-brand-gold), var(--color-brand-gold-light) 58%, var(--color-brand-mint));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes avantia-grow-progress {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .scroll-progress {
+      animation: avantia-grow-progress auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+
+/* Native <dialog> modal scroll containment & styling */
+dialog.avantia-dialog:modal {
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  margin: auto;
+  padding: 0;
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  border-radius: 1rem;
+  background-color: var(--color-brand-surface);
+  color: var(--color-brand-ivory);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.78);
+}
+
+dialog.avantia-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: color-mix(in srgb, var(--color-brand-bg) 82%, black);
+  backdrop-filter: blur(4px);
+}
+
+/* Form controls (placeholder contrast >= 5.5:1 on #0b1b21) */
+.field-control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-brand-bg);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--color-brand-ivory);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.field-control::placeholder {
+  color: rgba(198, 210, 216, 0.78);
+}
+
+.field-control:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.field-control:focus-visible {
+  outline: none;
+  border-color: var(--color-brand-gold);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-brand-gold) 30%, transparent);
+}
+
+.field-control:is(.is-invalid, :user-invalid) {
+  border-color: var(--color-brand-danger);
+  background-color: var(--color-brand-danger-bg);
+}
+
+.field-control:is(:user-valid):not(:placeholder-shown) {
+  border-color: color-mix(in srgb, var(--color-brand-mint) 55%, transparent);
+}
+
+.field-error-msg {
+  display: none;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: var(--color-brand-danger-soft);
+}
+
+.field-control.is-invalid + .field-error-msg,
+.field-error-msg.is-visible {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.privacy-box.is-invalid {
+  border-color: var(--color-brand-danger);
+  background-color: var(--color-brand-danger-bg);
+}
+
+.brand-checkbox {
+  accent-color: var(--color-brand-gold);
+}
+
+.alert-danger {
+  border: 1px solid color-mix(in srgb, var(--color-brand-danger) 48%, transparent);
+  background-color: var(--color-brand-danger-bg);
+  color: var(--color-brand-danger-soft);
+}
+
+.alert-preview {
+  border: 1px solid color-mix(in srgb, var(--color-brand-gold) 45%, transparent);
+  background-color: color-mix(in srgb, var(--color-brand-gold) 10%, var(--color-brand-bg));
+  color: var(--color-brand-ivory);
+}
+
+/* Native checkbox inside interest pills */
+.interest-check-input:checked + .interest-check-label {
+  background-color: color-mix(in srgb, var(--color-brand-gold) 16%, transparent);
+  border-color: var(--color-brand-gold);
+  color: var(--color-brand-ivory);
+}
+
+.interest-check-input:focus-visible + .interest-check-label {
+  outline: 2px solid var(--color-brand-gold);
+  outline-offset: 2px;
+}
+
+/* Legal prose styling */
+.legal-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 600;
+  color: var(--color-brand-ivory);
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+}
+
+.legal-prose p,
+.legal-prose li {
+  color: var(--color-brand-muted);
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.legal-prose p + p {
+  margin-top: 0.75rem;
+}
+
+.legal-prose ul {
+  margin-top: 0.5rem;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.legal-prose strong {
+  color: var(--color-brand-ivory);
+  font-weight: 600;
+}
+
+.legal-prose a {
+  color: var(--color-brand-gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* View Transition polish */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

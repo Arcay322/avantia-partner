@@ -1,0 +1,100 @@
+---
+import siteContent from '../data/site-content.json';
+import BrandLogo from './BrandLogo.astro';
+
+const { brand, navigation } = siteContent;
+const whatsappHref = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(brand.whatsappPrefill)}`;
+---
+
+<footer class="mt-auto border-t border-white/[0.08] bg-brand-bg pt-12 pb-28 md:pb-12">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div class="space-y-3">
+        <a href="/" class="inline-flex min-h-11 items-center rounded-lg" aria-label="Avantia.Partner — Inicio">
+          <BrandLogo compact />
+        </a>
+        <p class="max-w-xs text-sm leading-relaxed text-brand-muted">
+          Diseño web a medida, publicidad visual y captación de clientes. {brand.location}
+        </p>
+      </div>
+
+      <nav aria-label="Servicios en pie de página">
+        <h2 class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">Servicios</h2>
+        <ul class="text-sm">
+          {navigation.map((item) => (
+            <li>
+              <a href={item.href} class="inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
+                {item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Información legal">
+        <h2 class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">Legal</h2>
+        <ul class="text-sm">
+          <li>
+            <a href="/aviso-legal" class="inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
+              Aviso legal
+            </a>
+          </li>
+          <li>
+            <a href="/politica-de-privacidad" class="inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
+              Política de privacidad
+            </a>
+          </li>
+          <li>
+            <a href="/politica-de-cookies" class="inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
+              Política de cookies
+            </a>
+          </li>
+          <li>
+            <button
+              type="button"
+              data-open-cookie-settings
+              class="inline-flex min-h-10 cursor-pointer items-center text-left text-brand-muted transition-colors hover:text-brand-ivory"
+            >
+              Configurar cookies
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-brand-gold">Contacto</h2>
+        <ul class="text-sm">
+          <li>
+            <a href={`tel:${brand.phoneHref}`} class="tabular-nums inline-flex min-h-10 items-center text-brand-muted transition-colors hover:text-brand-ivory">
+              Tel. {brand.phoneDisplay}
+            </a>
+          </li>
+          <li>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-10 items-center gap-1.5 text-brand-mint underline-offset-4 transition-colors hover:underline"
+            >
+              <span>WhatsApp directo</span>
+              <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+              <span class="visually-hidden"> (abre en una nueva pestaña)</span>
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${brand.email}`} class="inline-flex min-h-10 items-center break-all text-brand-muted transition-colors hover:text-brand-ivory">
+              {brand.email}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-white/[0.08] pt-6 text-xs text-brand-muted">
+      <p>© {new Date().getFullYear()} {brand.name}. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>

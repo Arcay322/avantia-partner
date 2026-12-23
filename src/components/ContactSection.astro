@@ -1,0 +1,745 @@
+---
+import siteContent from '../data/site-content.json';
+
+interface Props {
+  defaultInterest?: string;
+}
+
+const { defaultInterest = '' } = Astro.props;
+const { brand, contact } = siteContent;
+const whatsappHref = `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(brand.whatsappPrefill)}`;
+const currentPath = Astro.url.pathname;
+const webhookUrl = import.meta.env.PUBLIC_GOOGLE_SHEETS_WEBHOOK_URL || '';
+---
+
+<section
+  id="contacto"
+  class="mt-16 scroll-mt-24 border-t border-white/[0.08] pt-14 lg:mt-20 lg:pt-16"
+  aria-labelledby="contact-heading"
+>
+  <div class="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start lg:gap-12">
+    <!-- Columna editorial de confianza -->
+    <div class="space-y-5 lg:sticky lg:top-28">
+      <div>
+        <h2 id="contact-heading" class="mb-2 font-serif text-3xl sm:text-4xl font-semibold leading-tight text-brand-ivory">
+          {contact.title}
+        </h2>
+        <p class="text-sm sm:text-base leading-relaxed text-brand-muted">
+          {contact.subtitle}
+        </p>
+      </div>
+
+      <p class="border-t border-white/[0.08] pt-4 text-xs sm:text-sm leading-relaxed text-brand-ivory/90">
+        {contact.responseNote}
+      </p>
+
+      <div class="space-y-2.5 text-sm">
+        <a
+          href={`tel:${brand.phoneHref}`}
+          class="flex min-h-12 items-center justify-between rounded-xl border border-white/12 bg-brand-surface px-4 py-3 text-brand-ivory transition-colors hover:border-brand-gold/45"
+        >
+          <span class="flex items-center gap-2.5">
+            <svg class="h-4 w-4 shrink-0 text-brand-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span class="tabular-nums">{brand.phoneDisplay}</span>
+          </span>
+          <span class="text-xs text-brand-muted">Llamar</span>
+        </a>
+
+        <a
+          href={whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex min-h-12 items-center justify-between rounded-xl border border-brand-mint/30 bg-brand-surface px-4 py-3 text-brand-ivory transition-colors hover:border-brand-mint"
+        >
+          <span class="flex items-center gap-2.5">
+            <svg class="h-4 w-4 shrink-0 text-brand-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>Escribir por WhatsApp</span>
+          </span>
+          <svg class="h-4 w-4 shrink-0 text-brand-mint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7" />
+            <path d="M7 7h10v10" />
+          </svg>
+          <span class="visually-hidden"> (abre en una nueva pestaña)</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Tarjeta de formulario -->
+    <div class="card-surface rounded-2xl p-6 sm:p-8">
+      <form
+        id="contact-form"
+        method="POST"
+        novalidate
+        data-contact-form
+        data-webhook-url={webhookUrl}
+        data-whatsapp-number={brand.whatsappNumber}
+        data-page-path={currentPath}
+        aria-labelledby="contact-heading"
+        class="space-y-4"
+      >
+        <!-- Honeypot anti-spam -->
+        <div class="visually-hidden" aria-hidden="true">
+          <label for="company_fax">No rellenar este campo</label>
+          <input id="company_fax" name="company_fax" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <input type="hidden" id="f-zona-context" name="sector_zona" value="" />
+        <input type="hidden" id="f-modality-context" name="modalidad" value="" />
+
+        <!-- Chips de contexto seleccionados desde /diseno-web o /captacion -->
+        <div class="space-y-2">
+          <div data-modality-badge hidden class="flex items-center justify-between gap-3 rounded-xl border border-brand-gold/40 bg-brand-bg px-3.5 py-2 text-xs text-brand-ivory">
+            <span data-modality-badge-text></span>
+            <button
+              type="button"
+              data-clear-modality
+              class="min-h-10 shrink-0 cursor-pointer px-1 text-brand-gold underline underline-offset-2 hover:text-brand-ivory"
+            >
+              Quitar
+            </button>
+          </div>
+
+          <div data-zone-badge hidden class="flex items-center justify-between gap-3 rounded-xl border border-brand-mint/35 bg-brand-bg px-3.5 py-2 text-xs text-brand-ivory">
+            <span data-zone-badge-text></span>
+            <button
+              type="button"
+              data-clear-zone
+              class="min-h-10 shrink-0 cursor-pointer px-1 text-brand-mint underline underline-offset-2 hover:text-brand-ivory"
+            >
+              Quitar
+            </button>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="f-name" class="mb-1.5 block text-xs font-medium text-brand-ivory/90">
+              Nombre <span class="text-brand-gold" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="f-name"
+              name="nombre"
+              required
+              minlength="2"
+              maxlength="100"
+              autocomplete="name"
+              placeholder="Tu nombre"
+              data-error="f-name-error"
+              class="field-control"
+            />
+            <span id="f-name-error" class="field-error-msg">
+              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Error">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+              </svg>
+              <span>Introduce tu nombre (mínimo 2 caracteres).</span>
+            </span>
+          </div>
+
+          <div>
+            <label for="f-business" class="mb-1.5 block text-xs font-medium text-brand-ivory/90">
+              Tu negocio <span class="text-brand-gold" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="text"
+              id="f-business"
+              name="negocio"
+              required
+              minlength="2"
+              maxlength="120"
+              autocomplete="organization"
+              placeholder="Nombre de tu empresa"
+              data-error="f-business-error"
+              class="field-control"
+            />
+            <span id="f-business-error" class="field-error-msg">
+              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Error">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+              </svg>
+              <span>Indica el nombre de tu empresa o proyecto.</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="f-phone" class="mb-1.5 block text-xs font-medium text-brand-ivory/90">
+              Teléfono <span class="text-brand-gold" aria-hidden="true">*</span>
+            </label>
+            <input
+              type="tel"
+              id="f-phone"
+              name="telefono"
+              required
+              inputmode="tel"
+              autocomplete="tel"
+              pattern="[\d\s+\-().]{6,25}"
+              placeholder="Ej. 612 345 678"
+              data-error="f-phone-error"
+              class="field-control"
+            />
+            <span id="f-phone-error" class="field-error-msg">
+              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Error">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+              </svg>
+              <span>Introduce un teléfono válido (al menos 6 dígitos).</span>
+            </span>
+          </div>
+
+          <div>
+            <label for="f-email" class="mb-1.5 block text-xs font-medium text-brand-ivory/90">
+              Email <span class="font-normal text-brand-muted">(opcional)</span>
+            </label>
+            <input
+              type="email"
+              id="f-email"
+              name="email"
+              maxlength="255"
+              autocomplete="email"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="nombre@tuempresa.com"
+              data-error="f-email-error"
+              class="field-control"
+            />
+            <span id="f-email-error" class="field-error-msg">
+              <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Error">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 8v4" />
+                <path d="M12 16h.01" />
+              </svg>
+              <span>Introduce un email válido, por ejemplo nombre@tuempresa.com.</span>
+            </span>
+          </div>
+        </div>
+
+        <div>
+          <label for="f-web" class="mb-1.5 block text-xs font-medium text-brand-ivory/90">
+            Web actual <span class="font-normal text-brand-muted">(si la tienes)</span>
+          </label>
+          <input
+            type="text"
+            id="f-web"
+            name="web"
+            maxlength="255"
+            inputmode="url"
+            autocomplete="url"
+            autocorrect="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="https://tuempresa.com"
+            class="field-control"
+          />
+        </div>
+
+        <fieldset class="pt-1">
+          <legend class="mb-2.5 text-xs font-medium text-brand-ivory/90">¿Qué te interesa?</legend>
+          <div class="flex flex-wrap gap-2">
+            {contact.interests.map((interest, index) => {
+              const id = `interest-${index}`;
+              const checked = defaultInterest === interest;
+              return (
+                <div class="relative">
+                  <input
+                    id={id}
+                    type="checkbox"
+                    name="intereses"
+                    value={interest}
+                    checked={checked}
+                    class="interest-check-input visually-hidden"
+                  />
+                  <label
+                    for={id}
+                    class="interest-check-label inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-white/15 bg-brand-bg px-4 py-2 text-xs font-medium text-brand-ivory/90 transition-colors hover:border-white/30"
+                  >
+                    {interest}
+                  </label>
+                </div>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="f-notes" class="mb-1.5 block text-xs font-medium text-brand-ivory/90">
+            Cuéntanos brevemente tu proyecto <span class="font-normal text-brand-muted">(opcional)</span>
+          </label>
+          <textarea
+            id="f-notes"
+            name="mensaje"
+            rows="3"
+            maxlength="1000"
+            placeholder="Ej. Plazo aproximado, referencias o lo que te gustaría mejorar..."
+            class="field-control min-h-24 resize-y"
+          ></textarea>
+        </div>
+
+        <div class="pt-1">
+          <div data-privacy-box class="privacy-box flex items-start gap-3 rounded-xl border border-white/10 bg-brand-bg/60 p-3.5 transition-colors">
+            <input
+              type="checkbox"
+              id="f-privacy"
+              name="privacidad"
+              required
+              data-error="f-privacy-error"
+              class="brand-checkbox mt-0.5 h-5 w-5 shrink-0 cursor-pointer rounded border-white/25 bg-brand-bg"
+            />
+            <div class="text-xs leading-relaxed text-brand-muted">
+              <label for="f-privacy" class="cursor-pointer">
+                Acepto que {brand.legalName}, responsable del tratamiento, trate mis datos para contactarme sobre mi solicitud.
+              </label>{' '}
+              <button
+                type="button"
+                data-open-privacy-modal
+                class="cursor-pointer text-brand-gold underline underline-offset-3 hover:text-brand-ivory"
+              >
+                Leer política de privacidad
+              </button>.
+            </div>
+          </div>
+          <span id="f-privacy-error" class="field-error-msg pl-1">
+            <svg class="mt-0.5 h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Error">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4" />
+              <path d="M12 16h.01" />
+            </svg>
+            <span>Debes aceptar la política de privacidad para enviar tu solicitud.</span>
+          </span>
+        </div>
+
+        <button
+          type="submit"
+          data-submit-btn
+          class="mt-2 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand-gold px-5 py-3.5 text-sm sm:text-base font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light active:scale-[0.99] disabled:cursor-wait disabled:opacity-70"
+        >
+          <span>{contact.submitLabel}</span>
+        </button>
+
+        <div
+          data-form-success
+          hidden
+          role="status"
+          aria-live="polite"
+          class="rounded-xl border border-brand-mint/40 bg-brand-mint/12 p-4 text-xs sm:text-sm text-brand-ivory"
+        >
+          <strong class="mb-1 block text-brand-mint">{contact.successTitle}</strong>
+          <span>{contact.successBody}</span>
+        </div>
+
+        <!-- Aviso honesto cuando Google Sheets aún no está conectado -->
+        <div
+          data-form-demo-notice
+          hidden
+          role="status"
+          aria-live="polite"
+          class="alert-preview rounded-xl p-4 text-xs sm:text-sm leading-relaxed"
+        >
+          <strong class="mb-1 block text-brand-gold">Modo vista previa</strong>
+          <p class="mb-3 text-brand-ivory/90">
+            El registro automático en Google Sheets aún no está conectado en este entorno. Puedes enviar tu solicitud ahora mismo por WhatsApp con tus datos ya rellenados.
+          </p>
+          <a
+            data-form-wa-fallback
+            href={whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand-gold px-4 py-2 text-xs font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light"
+          >
+            <span>Enviar datos por WhatsApp</span>
+            <span class="visually-hidden"> (abre en una nueva pestaña)</span>
+          </a>
+        </div>
+
+        <div
+          data-form-global-error
+          hidden
+          role="alert"
+          class="alert-danger rounded-xl p-3.5 text-xs"
+        ></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Modal nativo accesible de Política de Privacidad (h2 para mantener un único h1 por página) -->
+<dialog id="privacy-modal" class="avantia-dialog" closedby="any" aria-labelledby="privacy-modal-title">
+  <div class="p-6">
+    <div class="mb-4 flex items-center justify-between gap-4 border-b border-white/10 pb-3">
+      <h2 id="privacy-modal-title" class="font-serif text-2xl font-semibold text-brand-ivory">
+        Política de Privacidad
+      </h2>
+      <form method="dialog">
+        <button
+          type="submit"
+          autofocus
+          aria-label="Cerrar aviso de privacidad"
+          class="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg bg-brand-bg text-brand-muted transition-colors hover:text-brand-ivory"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="space-y-3 text-sm leading-relaxed text-brand-muted">
+      <p><strong class="text-brand-ivory">Responsable del tratamiento:</strong> {brand.legalName} ({brand.taxId}).</p>
+      <p><strong class="text-brand-ivory">Finalidad:</strong> Gestionar tu solicitud de información o propuesta comercial y mantener las comunicaciones derivadas de la misma.</p>
+      <p><strong class="text-brand-ivory">Legitimación:</strong> Consentimiento expreso del usuario al enviar el formulario y medidas precontractuales a petición propia.</p>
+      <p><strong class="text-brand-ivory">Derechos:</strong> Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href={`mailto:${brand.email}`} class="text-brand-gold underline underline-offset-3">{brand.email}</a>.</p>
+      <p class="pt-1">
+        <a href="/politica-de-privacidad" class="inline-flex min-h-11 items-center text-brand-mint underline underline-offset-3 hover:text-brand-ivory">
+          Leer la política de privacidad completa
+        </a>
+      </p>
+    </div>
+
+    <form method="dialog" class="mt-5 flex justify-end border-t border-white/10 pt-4">
+      <button
+        type="submit"
+        class="min-h-11 cursor-pointer rounded-xl bg-brand-gold px-5 py-2 text-xs font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light"
+      >
+        Cerrar
+      </button>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  let liveAnnouncer: HTMLElement | null = null;
+  let announceTimer: number | undefined;
+
+  function getAnnouncer() {
+    if (liveAnnouncer && document.body.contains(liveAnnouncer)) return liveAnnouncer;
+    const node = document.createElement('div');
+    node.setAttribute('aria-live', 'polite');
+    node.className = 'visually-hidden';
+    document.body.append(node);
+    liveAnnouncer = node;
+    return node;
+  }
+
+  function linkError(el: HTMLElement, shown: boolean) {
+    const errorId = el.dataset.error;
+    if (!errorId) return;
+    const ids = (el.getAttribute('aria-describedby') || '')
+      .split(/\s+/)
+      .filter((id) => id && id !== errorId);
+    if (shown) ids.push(errorId);
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+    else el.removeAttribute('aria-describedby');
+  }
+
+  function showErrorFor(el: HTMLInputElement, announce = false) {
+    el.classList.add('is-invalid');
+    el.setAttribute('aria-invalid', 'true');
+    linkError(el, true);
+
+    if (el.id === 'f-privacy') {
+      document.querySelector('[data-privacy-box]')?.classList.add('is-invalid');
+      document.getElementById('f-privacy-error')?.classList.add('is-visible');
+    }
+
+    if (announce && el.dataset.error) {
+      const errorNode = document.getElementById(el.dataset.error);
+      if (errorNode) {
+        const announcer = getAnnouncer();
+        window.clearTimeout(announceTimer);
+        announcer.textContent = '';
+        announceTimer = window.setTimeout(() => {
+          announcer.textContent = errorNode.textContent?.trim() || '';
+        }, 450);
+      }
+    }
+  }
+
+  function clearErrorFor(el: HTMLInputElement) {
+    el.classList.remove('is-invalid');
+    el.setAttribute('aria-invalid', 'false');
+    linkError(el, false);
+    if (el.id === 'f-privacy') {
+      document.querySelector('[data-privacy-box]')?.classList.remove('is-invalid');
+      document.getElementById('f-privacy-error')?.classList.remove('is-visible');
+    }
+  }
+
+  function validateField(el: HTMLInputElement) {
+    if (el.type === 'checkbox') return el.checked;
+    const val = el.value.trim();
+    if (el.required && !val) return false;
+    if (!val) return true;
+    if (el.id === 'f-name') return val.length >= 2 && val.length <= 100;
+    if (el.id === 'f-business') return val.length >= 2 && val.length <= 120;
+    if (el.id === 'f-phone') {
+      const digits = val.replace(/\D/g, '');
+      return /^[\d\s+\-().]{6,25}$/.test(val) && digits.length >= 6 && digits.length <= 15;
+    }
+    if (el.id === 'f-email') {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) && val.length <= 255;
+    }
+    return el.validity.valid;
+  }
+
+  function selectInterest(interest: string, opts?: { modality?: string; sector?: string; zone?: string }) {
+    document.querySelectorAll<HTMLInputElement>('input[name="intereses"]').forEach((box) => {
+      if (box.value === interest) box.checked = true;
+    });
+
+    if (opts?.modality) {
+      const modInput = document.getElementById('f-modality-context') as HTMLInputElement | null;
+      const badge = document.querySelector<HTMLElement>('[data-modality-badge]');
+      const badgeText = document.querySelector<HTMLElement>('[data-modality-badge-text]');
+      if (modInput) modInput.value = opts.modality;
+      if (badge && badgeText) {
+        badgeText.textContent = `Modalidad: ${opts.modality}`;
+        badge.hidden = false;
+      }
+    }
+
+    if (opts?.sector && opts?.zone) {
+      const contextInput = document.getElementById('f-zona-context') as HTMLInputElement | null;
+      const badge = document.querySelector<HTMLElement>('[data-zone-badge]');
+      const badgeText = document.querySelector<HTMLElement>('[data-zone-badge-text]');
+      const label = `${opts.sector} — ${opts.zone}`;
+      if (contextInput) contextInput.value = label;
+      if (badge && badgeText) {
+        badgeText.textContent = `Verificación de zona: ${label}`;
+        badge.hidden = false;
+      }
+    }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const section = document.getElementById('contacto');
+    section?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    window.setTimeout(() => {
+      const firstInput = document.getElementById('f-name') as HTMLInputElement | null;
+      firstInput?.focus({ preventScroll: true });
+    }, reduceMotion ? 50 : 320);
+  }
+
+  function setupPrivacyDialog() {
+    const dialog = document.getElementById('privacy-modal') as HTMLDialogElement | null;
+    if (!dialog) return;
+
+    document.querySelectorAll<HTMLButtonElement>('[data-open-privacy-modal]').forEach((btn) => {
+      btn.onclick = () => {
+        if (typeof dialog.showModal === 'function') {
+          dialog.showModal();
+        }
+      };
+    });
+
+    if (!('closedBy' in HTMLDialogElement.prototype) && dialog.dataset.lightDismissBound !== 'true') {
+      dialog.dataset.lightDismissBound = 'true';
+      let pressedOutside = false;
+      const isOutside = (e: PointerEvent) => {
+        const r = dialog.getBoundingClientRect();
+        return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      };
+      dialog.addEventListener('pointerdown', (e) => {
+        pressedOutside = isOutside(e);
+      });
+      dialog.addEventListener('pointerup', (e) => {
+        if (pressedOutside && isOutside(e)) dialog.close();
+      });
+    }
+  }
+
+  function setupContactForms() {
+    setupPrivacyDialog();
+
+    document.querySelectorAll<HTMLButtonElement>('[data-select-interest]').forEach((btn) => {
+      btn.onclick = () => {
+        const interest = btn.dataset.selectInterest;
+        const modality = btn.dataset.selectModality;
+        if (interest) selectInterest(interest, { modality });
+      };
+    });
+
+    if (!(window as any).__avantiaInterestListenerBound) {
+      (window as any).__avantiaInterestListenerBound = true;
+      window.addEventListener('avantia:select-interest', (event: Event) => {
+        const custom = event as CustomEvent<{ interest: string; modality?: string; sector?: string; zone?: string }>;
+        if (custom.detail?.interest) {
+          selectInterest(custom.detail.interest, {
+            modality: custom.detail.modality,
+            sector: custom.detail.sector,
+            zone: custom.detail.zone,
+          });
+        }
+      });
+    }
+
+    document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+      if (form.dataset.initialized === 'true') return;
+      form.dataset.initialized = 'true';
+
+      const fields = ['f-name', 'f-business', 'f-phone', 'f-email', 'f-privacy']
+        .map((id) => form.querySelector<HTMLInputElement>(`#${id}`))
+        .filter((el): el is HTMLInputElement => Boolean(el));
+
+      const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+      const successBox = form.querySelector<HTMLElement>('[data-form-success]');
+      const demoBox = form.querySelector<HTMLElement>('[data-form-demo-notice]');
+      const waFallback = form.querySelector<HTMLAnchorElement>('[data-form-wa-fallback]');
+      const globalError = form.querySelector<HTMLElement>('[data-form-global-error]');
+      const zoneBadge = form.querySelector<HTMLElement>('[data-zone-badge]');
+      const zoneInput = form.querySelector<HTMLInputElement>('#f-zona-context');
+      const clearZoneBtn = form.querySelector<HTMLButtonElement>('[data-clear-zone]');
+      const modalityBadge = form.querySelector<HTMLElement>('[data-modality-badge]');
+      const modalityInput = form.querySelector<HTMLInputElement>('#f-modality-context');
+      const clearModalityBtn = form.querySelector<HTMLButtonElement>('[data-clear-modality]');
+
+      clearZoneBtn?.addEventListener('click', () => {
+        if (zoneInput) zoneInput.value = '';
+        if (zoneBadge) zoneBadge.hidden = true;
+      });
+
+      clearModalityBtn?.addEventListener('click', () => {
+        if (modalityInput) modalityInput.value = '';
+        if (modalityBadge) modalityBadge.hidden = true;
+      });
+
+      fields.forEach((field) => {
+        field.setAttribute('aria-invalid', 'false');
+        field.addEventListener('blur', () => {
+          if (field.type === 'checkbox') return;
+          if (field.value.trim().length > 0 && !validateField(field)) {
+            showErrorFor(field, true);
+          } else {
+            clearErrorFor(field);
+          }
+        });
+        field.addEventListener('input', () => {
+          if (globalError) globalError.hidden = true;
+          if (successBox) successBox.hidden = true;
+          if (demoBox) demoBox.hidden = true;
+          if (field.classList.contains('is-invalid') && validateField(field)) {
+            clearErrorFor(field);
+          }
+        });
+        if (field.type === 'checkbox') {
+          field.addEventListener('change', () => {
+            if (field.checked) clearErrorFor(field);
+          });
+        }
+      });
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (globalError) globalError.hidden = true;
+        if (successBox) successBox.hidden = true;
+        if (demoBox) demoBox.hidden = true;
+
+        const honeypot = form.querySelector<HTMLInputElement>('#company_fax');
+        if (honeypot?.value.trim()) return;
+
+        const invalidFields = fields.filter((field) => !validateField(field));
+        fields.forEach((field) => {
+          if (invalidFields.includes(field)) showErrorFor(field, false);
+          else clearErrorFor(field);
+        });
+
+        if (invalidFields.length > 0) {
+          invalidFields[0].focus();
+          return;
+        }
+
+        const data = new FormData(form);
+        const interests = data.getAll('intereses').map((v) => String(v));
+        const payload = {
+          fecha: new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid' }),
+          nombre: String(data.get('nombre') || '').trim(),
+          negocio: String(data.get('negocio') || '').trim(),
+          telefono: String(data.get('telefono') || '').trim(),
+          email: String(data.get('email') || '').trim(),
+          web: String(data.get('web') || '').trim(),
+          intereses: interests.join(', '),
+          modalidad: String(data.get('modalidad') || '').trim(),
+          sector_zona: String(data.get('sector_zona') || '').trim(),
+          mensaje: String(data.get('mensaje') || '').trim(),
+          pagina: form.dataset.pagePath || window.location.pathname,
+        };
+
+        const webhookUrl = (form.dataset.webhookUrl || '').trim();
+        const waNumber = (form.dataset.whatsappNumber || '').replace(/\D/g, '');
+
+        // Si el webhook aún no está configurado, no fingimos éxito: ofrecemos envío honesto por WhatsApp
+        if (!webhookUrl.startsWith('http')) {
+          if (waFallback && waNumber) {
+            const summaryLines = [
+              'Hola Avantia.Partner, solicito propuesta:',
+              `• Nombre: ${payload.nombre}`,
+              `• Negocio: ${payload.negocio}`,
+              `• Teléfono: ${payload.telefono}`,
+              payload.email ? `• Email: ${payload.email}` : '',
+              payload.web ? `• Web actual: ${payload.web}` : '',
+              payload.intereses ? `• Interés: ${payload.intereses}` : '',
+              payload.modalidad ? `• Modalidad: ${payload.modalidad}` : '',
+              payload.sector_zona ? `• Zona/Sector: ${payload.sector_zona}` : '',
+              payload.mensaje ? `• Proyecto: ${payload.mensaje}` : '',
+            ].filter(Boolean);
+            waFallback.href = `https://wa.me/${waNumber}?text=${encodeURIComponent(summaryLines.join('\n'))}`;
+          }
+          if (demoBox) demoBox.hidden = false;
+          return;
+        }
+
+        const originalLabel = submitBtn?.innerHTML || '';
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Enviando solicitud...';
+        }
+
+        try {
+          await fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+
+          if (
+            typeof (window as any).fbq === 'function' &&
+            !(window as any).__avantiaTrackingDisabled
+          ) {
+            (window as any).fbq('track', 'Lead');
+          }
+
+          form.reset();
+          fields.forEach((f) => clearErrorFor(f));
+          if (zoneInput) zoneInput.value = '';
+          if (zoneBadge) zoneBadge.hidden = true;
+          if (modalityInput) modalityInput.value = '';
+          if (modalityBadge) modalityBadge.hidden = true;
+          if (successBox) successBox.hidden = false;
+        } catch {
+          if (globalError) {
+            globalError.textContent = 'No pudimos enviar la solicitud en este momento. Inténtalo de nuevo o escríbenos por WhatsApp.';
+            globalError.hidden = false;
+          }
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalLabel;
+          }
+        }
+      });
+    });
+  }
+
+  setupContactForms();
+  document.addEventListener('astro:page-load', setupContactForms);
+</script>

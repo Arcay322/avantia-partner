@@ -1,0 +1,246 @@
+{
+  "brand": {
+    "name": "Avantia.Partner",
+    "legalName": "Avantia.Partner",
+    "phoneDisplay": "600 000 000",
+    "phoneHref": "+34600000000",
+    "whatsappNumber": "34600000000",
+    "whatsappPrefill": "Hola Avantia.Partner, me gustaría recibir información sin compromiso.",
+    "email": "contacto@avantiapartner.es",
+    "location": "Operamos desde Valencia para toda España.",
+    "siteUrl": "https://avantiapartner.es",
+    "taxId": "[PENDIENTE CIF/NIF]",
+    "address": "[PENDIENTE DIRECCIÓN FISCAL, VALENCIA]"
+  },
+  "navigation": [
+    { "id": "inicio", "label": "Inicio", "shortLabel": "Inicio", "href": "/" },
+    { "id": "web", "label": "Diseño Web", "shortLabel": "Web", "href": "/diseno-web" },
+    { "id": "publicidad", "label": "Publicidad Visual", "shortLabel": "Publicidad", "href": "/publicidad-visual" },
+    { "id": "captacion", "label": "Captación", "shortLabel": "Captación", "href": "/captacion" }
+  ],
+  "spanishProvinces": [
+    "Álava", "Albacete", "Alicante", "Almería", "Asturias", "Ávila", "Badajoz", "Barcelona",
+    "Burgos", "Cáceres", "Cádiz", "Cantabria", "Castellón", "Ceuta", "Ciudad Real", "Córdoba",
+    "Cuenca", "Girona", "Granada", "Guadalajara", "Guipúzcoa", "Huelva", "Huesca", "Islas Baleares",
+    "Jaén", "La Coruña", "La Rioja", "Las Palmas", "León", "Lérida", "Lugo", "Madrid", "Málaga",
+    "Melilla", "Murcia", "Navarra", "Orense", "Palencia", "Pontevedra", "Salamanca",
+    "Santa Cruz de Tenerife", "Segovia", "Sevilla", "Soria", "Tarragona", "Teruel", "Toledo",
+    "Valencia", "Valladolid", "Vizcaya", "Zamora", "Zaragoza"
+  ],
+  "home": {
+    "metaTitle": "Avantia.Partner | Diseño Web, Publicidad Visual y Captación de Clientes",
+    "metaDescription": "Estudio digital en Valencia para negocios de toda España: diseño web a medida, publicidad visual y campañas de captación en Meta.",
+    "hero": {
+      "titleBefore": "Todo lo necesario para modernizar, ",
+      "titleHighlight": "destacar",
+      "titleAfter": " y hacer crecer tu negocio",
+      "description": "Estudio digital enfocado en el crecimiento de negocios: webs rápidas y claras, producción visual para tus redes y campañas en Meta que atraen clientes reales. Te asesoramos sin compromiso.",
+      "primaryCta": "Pedir mi propuesta",
+      "secondaryCta": "Ver servicios",
+      "credibility": [
+        {
+          "title": "Velocidad y SEO desde la base",
+          "detail": "Arquitectura estática en Astro optimizada para cargar al instante en móvil."
+        },
+        {
+          "title": "Propiedad total del proyecto",
+          "detail": "El dominio, el código fuente y los textos editables quedan bajo tu control."
+        },
+        {
+          "title": "Trato directo sin intermediarios",
+          "detail": "Trabajamos desde Valencia con negocios de toda España."
+        }
+      ]
+    },
+    "services": {
+      "title": "Qué hacemos por tu negocio",
+      "items": [
+        {
+          "title": "Diseño Web",
+          "description": "Creamos o modernizamos la web de tu negocio: rápida, clara, con animaciones fluidas y pensada para convertir visitas en contactos.",
+          "meta": "Landings, corporativas y tiendas",
+          "badge": "Explorar",
+          "href": "/diseno-web",
+          "liveDot": false
+        },
+        {
+          "title": "Publicidad Visual",
+          "description": "Packs de imágenes y vídeos a medida para tus redes sociales, catálogos y anuncios a partir de tu local, tus productos y tu marca.",
+          "meta": "Fotografía, reels y anuncios",
+          "badge": "Explorar",
+          "href": "/publicidad-visual",
+          "liveDot": false
+        },
+        {
+          "title": "Captación de Clientes",
+          "description": "Campañas segmentadas en Meta para recibir solicitudes constantes de clientes interesados, con exclusividad por zona y sector.",
+          "meta": "Meta Ads y embudos locales",
+          "badge": "Plazas limitadas",
+          "href": "/captacion",
+          "liveDot": true
+        }
+      ]
+    },
+    "process": {
+      "title": "Cómo trabajamos",
+      "steps": [
+        {
+          "num": "01",
+          "title": "Nos cuentas tu negocio",
+          "description": "Con unas pocas preguntas definimos qué haces, a quién te diriges y qué quieres destacar."
+        },
+        {
+          "num": "02",
+          "title": "Te enseñamos una propuesta",
+          "description": "Ves cómo quedaría tu proyecto y el enfoque de campaña antes de decidir nada."
+        },
+        {
+          "num": "03",
+          "title": "Ajustamos contigo",
+          "description": "Pulimos textos, imágenes y estructura con cambios incluidos hasta que encaje con tu marca."
+        },
+        {
+          "num": "04",
+          "title": "Publicamos y te acompañamos",
+          "description": "Dejamos todo funcionando y nos encargamos del mantenimiento y la gestión."
+        }
+      ]
+    }
+  },
+  "webDesign": {
+    "metaTitle": "Diseño Web a Medida | Avantia.Partner",
+    "metaDescription": "Landing pages, webs corporativas multipágina y tiendas online rápidas, adaptadas a móvil y con textos legales listos para publicar.",
+    "title": "Webs que transmiten confianza e imagen profesional",
+    "description": "Diseñamos tu presencia digital desde cero o renovamos tu web actual, haciéndola rápida, clara y pensada para convertir visitas en clientes.",
+    "callouts": {
+      "speed": "Sabemos que cada semana cuenta. Según el alcance y el material disponible, podemos entregar tu web lista en tan solo 3 días laborables.",
+      "legal": "Incluimos los textos legales esenciales (Aviso Legal, Privacidad y Cookies) configurados desde el primer día para reducir riesgos legales."
+    },
+    "modalities": [
+      {
+        "label": "Enfoque campaña",
+        "title": "Landing Page de Conversión",
+        "description": "Página enfocada a un servicio concreto o campaña publicitaria. Estructura directa al grano para maximizar las solicitudes recibidas.",
+        "features": [
+          "Diseño exclusivo adaptado a tu identidad",
+          "Formularios y contacto directo en móvil",
+          "Optimización de velocidad y lectura"
+        ],
+        "cta": "Solicitar propuesta de Landing",
+        "featured": false,
+        "badge": ""
+      },
+      {
+        "label": "Enfoque marca",
+        "title": "Web Corporativa Multipágina",
+        "description": "Sitio completo con página principal y apartados dedicados para cada línea de servicio, casos de éxito, equipo y captación comercial.",
+        "features": [
+          "Arquitectura multipágina escalable",
+          "Animaciones fluidas y estética editorial",
+          "SEO técnico base y textos legales"
+        ],
+        "cta": "Pedir propuesta corporativa",
+        "featured": true,
+        "badge": "Más solicitada"
+      },
+      {
+        "label": "Enfoque venta",
+        "title": "Tienda Online",
+        "description": "E-commerce pensado para vender las 24 horas, con pasarela de pago segura y gestión de stock. Tan grande o pequeña como necesite tu catálogo.",
+        "features": [
+          "Diseño a medida rápido y adaptado a móvil",
+          "Pagos con tarjeta, Bizum y PayPal",
+          "Gestión de envíos, stock y fichas de producto",
+          "Textos legales de venta online y condiciones de compra",
+          "Productos de muestra y formación para gestionarla"
+        ],
+        "cta": "Pedir propuesta de tienda online",
+        "featured": false,
+        "badge": ""
+      }
+    ],
+    "quality": {
+      "title": "Una web que se ve y se siente actual",
+      "description": "No basta con estar en internet: transmitimos la calidad real de tu negocio desde el primer segundo en el móvil.",
+      "items": [
+        "Carga rápida, optimizada al 100% en móvil, tablet y escritorio",
+        "Diseño limpio con transiciones suaves y sin ruido visual",
+        "Contacto a un clic por formulario, llamada o WhatsApp",
+        "Textos legales, privacidad y cookies configurados",
+        "Estructura clara, accesible y enlaces revisados"
+      ]
+    }
+  },
+  "visualAds": {
+    "metaTitle": "Publicidad Visual y Creativos | Avantia.Partner",
+    "metaDescription": "Fotografía comercial y de producto, vídeos promocionales, reels y creatividades para anuncios pensados para elevar el valor de tu marca.",
+    "title": "Publicidad visual que eleva el valor de tu marca",
+    "description": "Creamos piezas visuales y vídeos dinámicos listos para publicar en Instagram, Facebook, anuncios y tu propia web, partiendo de tu local, tus productos y tu equipo.",
+    "showcaseAlt": "Muestra de fotografía comercial: cosmética, gastronomía, interiorismo y cafetería de especialidad en composiciones editoriales.",
+    "showcaseCaption": "Fotografía de producto, gastronomía, espacios y estilo de marca lista para web y campañas.",
+    "services": [
+      {
+        "title": "Fotografía Comercial y Producto",
+        "description": "Composiciones cuidadas de tus instalaciones, servicios o catálogo de productos con iluminación y estética coherente con tu posicionamiento.",
+        "highlight": "Formatos optimizados para web y redes"
+      },
+      {
+        "title": "Vídeos Promocionales y Reels",
+        "description": "Piezas dinámicas en formato vertical y horizontal con ritmo ágil, rotulación limpia y llamadas a la acción diseñadas para retener la atención.",
+        "highlight": "Guion, edición y montaje incluidos"
+      },
+      {
+        "title": "Creatividades para Anuncios",
+        "description": "Packs de variantes visuales pensadas específicamente para campañas de captación, testando mensajes y ángulos que detienen el scroll.",
+        "highlight": "Orientadas a clic y solicitud de contacto"
+      }
+    ],
+    "ctaBox": {
+      "title": "¿Necesitas renovar la imagen visual de tu empresa?",
+      "description": "Preparamos un pack a medida según el tipo de negocio y canales donde quieras destacar.",
+      "cta": "Pedir propuesta de Publicidad Visual"
+    }
+  },
+  "leadGen": {
+    "metaTitle": "Captación de Clientes con Meta Ads | Avantia.Partner",
+    "metaDescription": "Campañas segmentadas en Meta para recibir solicitudes constantes con exclusividad territorial: máximo 3 empresas por sector y provincia.",
+    "badge": "Exclusividad territorial · Máximo 3 empresas por sector y provincia",
+    "titleBefore": "Captación constante de clientes con ",
+    "titleHighlight": "campañas en Meta",
+    "description": "Diseñamos los anuncios, segmentamos a tu cliente ideal en tu zona y dirigimos las solicitudes directamente a tu equipo comercial o teléfono.",
+    "pillars": [
+      {
+        "title": "Segmentación local y perfil de cliente",
+        "description": "Definimos el radio geográfico exacto y los intereses o necesidades de las personas que realmente pueden contratar tus servicios."
+      },
+      {
+        "title": "Anuncios y página de aterrizaje alineados",
+        "description": "Combinamos creatividades de alto impacto con un recorrido rápido de cualificación para evitar curiosos y priorizar clientes con intención real."
+      },
+      {
+        "title": "Optimización semanal y control de resultados",
+        "description": "Analizamos el coste por solicitud y la calidad de los contactos recibidos para escalar lo que mejor funciona en tu zona."
+      }
+    ],
+    "checker": {
+      "title": "Solicita verificación de plaza en tu zona",
+      "description": "Limitamos el servicio a un máximo de 3 negocios por sector y provincia para no generar competencia entre clientes. Selecciona tu provincia e indica tu actividad para preparar la consulta.",
+      "sectorLabel": "Tu sector o actividad",
+      "sectorPlaceholder": "Ej. Clínica dental, reformas, asesoría...",
+      "zoneLabel": "Provincia",
+      "zonePlaceholder": "Selecciona tu provincia",
+      "button": "Preparar verificación",
+      "ctaReserve": "Continuar en el formulario"
+    },
+    "reservedZones": []
+  },
+  "contact": {
+    "title": "Pide tu propuesta",
+    "subtitle": "Cuéntanos tu negocio y te contactamos. Sin compromiso.",
+    "responseNote": "Respondemos con una propuesta clara y alcance realista en menos de 24–48 h laborables.",
+    "interests": ["Diseño Web", "Publicidad Visual", "Captación de clientes"],
+    "submitLabel": "Solicitar mi propuesta",
+    "successTitle": "Solicitud enviada correctamente",
+    "successBody": "Hemos recibido tus datos. Nos pondremos en contacto contigo muy pronto sin compromiso."
+  }
+}

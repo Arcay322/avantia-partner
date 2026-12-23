@@ -1,0 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+import siteContent from '../data/site-content.json';
+
+const { brand } = siteContent;
+---
+
+<Layout
+  title={`Política de Privacidad | ${brand.name}`}
+  description={`Información sobre el tratamiento de datos personales y derechos RGPD en ${brand.name}.`}
+  hasContactSection={false}
+>
+  <article class="legal-prose mx-auto max-w-3xl py-2">
+    <a href="/" class="mb-6 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-brand-muted no-underline transition-colors hover:text-brand-ivory">
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 12H5" />
+        <path d="m12 19-7-7 7-7" />
+      </svg>
+      <span>Volver a Inicio</span>
+    </a>
+
+    <h1 class="mb-4 font-serif text-3xl sm:text-5xl font-semibold text-brand-ivory">Política de Privacidad</h1>
+    <p class="text-sm text-brand-muted">Última actualización: diciembre de 2026</p>
+
+    <h2>1. Responsable del tratamiento</h2>
+    <ul>
+      <li><strong>Responsable:</strong> {brand.legalName}</li>
+      <li><strong>NIF / CIF:</strong> {brand.taxId}</li>
+      <li><strong>Dirección:</strong> {brand.address}</li>
+      <li><strong>Email de contacto:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+    </ul>
+
+    <h2>2. Datos tratados y finalidad</h2>
+    <p>
+      A través del formulario de contacto tratamos los datos identificativos y de contacto facilitados (nombre, empresa, teléfono, email, web actual, servicios o modalidad de interés, provincia/sector y mensaje) con la única finalidad de atender tu solicitud y enviarte una propuesta comercial sin compromiso.
+    </p>
+
+    <h2>3. Base jurídica</h2>
+    <p>
+      La base legal del tratamiento es el consentimiento expreso del usuario al marcar la casilla de aceptación (art. 6.1.a RGPD) y la aplicación de medidas precontractuales a petición propia (art. 6.1.b RGPD).
+    </p>
+
+    <h2>4. Conservación de los datos</h2>
+    <p>
+      Los datos se conservarán durante el tiempo estrictamente necesario para responder a tu solicitud y, en caso de relación comercial, durante los plazos legalmente exigibles.
+    </p>
+
+    <h2>5. Destinatarios y encargados</h2>
+    <p>
+      No se ceden datos a terceros salvo obligación legal o proveedores tecnológicos necesarios para prestar el servicio (por ejemplo, alojamiento web o Google Workspace/Sheets para el registro interno de solicitudes).
+    </p>
+
+    <h2>6. Derechos del usuario</h2>
+    <p>
+      Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a href={`mailto:${brand.email}`}>{brand.email}</a>. Asimismo, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).
+    </p>
+  </article>
+</Layout>

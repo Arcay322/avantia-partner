@@ -1,0 +1,200 @@
+---
+import siteContent from '../data/site-content.json';
+
+const { leadGen, spanishProvinces } = siteContent;
+const { checker, reservedZones } = leadGen;
+---
+
+<section
+  id="comprobador"
+  class="card-surface-featured rounded-2xl p-6 sm:p-8"
+  aria-labelledby="checker-title"
+  data-zone-checker
+  data-reserved-zones={JSON.stringify(reservedZones)}
+>
+  <h2 id="checker-title" class="font-serif text-2xl sm:text-3xl font-semibold text-brand-ivory mb-2">
+    {checker.title}
+  </h2>
+  <p class="max-w-2xl text-sm leading-relaxed text-brand-muted mb-6">
+    {checker.description}
+  </p>
+
+  <div class="grid gap-4 sm:grid-cols-2">
+    <div>
+      <label for="excl-sector" class="mb-1.5 block text-xs font-medium text-brand-ivory/90">
+        {checker.sectorLabel}
+      </label>
+      <input
+        type="text"
+        id="excl-sector"
+        name="excl_sector"
+        minlength="3"
+        placeholder={checker.sectorPlaceholder}
+        class="field-control"
+        autocomplete="off"
+      />
+    </div>
+
+    <div>
+      <label for="excl-zone" class="mb-1.5 block text-xs font-medium text-brand-ivory/90">
+        {checker.zoneLabel}
+      </label>
+      <div class="relative">
+        <select
+          id="excl-zone"
+          name="excl_zone"
+          class="field-control appearance-none pr-10 cursor-pointer"
+        >
+          <option value="">{checker.zonePlaceholder}</option>
+          {spanishProvinces.map((province) => (
+            <option value={province}>{province}</option>
+          ))}
+        </select>
+        <svg
+          class="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-brand-gold"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <button
+    type="button"
+    data-check-zone-btn
+    class="mt-4 min-h-12 w-full sm:w-auto cursor-pointer rounded-xl bg-brand-gold px-6 py-3 text-sm font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light active:scale-[0.99]"
+  >
+    {checker.button}
+  </button>
+
+  <div
+    data-zone-result
+    hidden
+    role="status"
+    aria-live="polite"
+    class="mt-5 rounded-xl border border-brand-mint/35 bg-brand-mint/10 p-4 text-sm leading-relaxed text-brand-ivory"
+  >
+    <p data-zone-heading class="mb-1 font-semibold"></p>
+    <p data-zone-copy class="mb-3 text-xs sm:text-sm text-brand-ivory/85"></p>
+    <button
+      type="button"
+      data-zone-reserve-btn
+      class="inline-flex min-h-11 cursor-pointer items-center gap-1.5 text-xs sm:text-sm font-semibold text-brand-gold underline underline-offset-4 hover:text-brand-ivory"
+    >
+      <span>{checker.ctaReserve}</span>
+      <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 5v14" />
+        <path d="m19 12-7 7-7-7" />
+      </svg>
+    </button>
+  </div>
+</section>
+
+<script>
+  function normalizeText(value: string) {
+    return value
+      .normalize('NFD')
+      .replace(/\p{Diacritic}/gu, '')
+      .toLocaleLowerCase('es')
+      .trim();
+  }
+
+  function setupZoneChecker() {
+    document.querySelectorAll<HTMLElement>('[data-zone-checker]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const sectorInput = root.querySelector<HTMLInputElement>('#excl-sector');
+      const zoneSelect = root.querySelector<HTMLSelectElement>('#excl-zone');
+      const checkBtn = root.querySelector<HTMLButtonElement>('[data-check-zone-btn]');
+      const resultBox = root.querySelector<HTMLElement>('[data-zone-result]');
+      const heading = root.querySelector<HTMLElement>('[data-zone-heading]');
+      const copy = root.querySelector<HTMLElement>('[data-zone-copy]');
+      const reserveBtn = root.querySelector<HTMLButtonElement>('[data-zone-reserve-btn]');
+
+      let reserved: Array<{ sector: string; zone: string; remaining?: number }> = [];
+      try {
+        reserved = JSON.parse(root.dataset.reservedZones || '[]');
+      } catch {
+        reserved = [];
+      }
+
+      if (!sectorInput || !zoneSelect || !checkBtn || !resultBox || !heading || !copy || !reserveBtn) return;
+
+      const handleCheck = () => {
+        const sector = sectorInput.value.trim();
+        const zone = zoneSelect.value.trim();
+
+        resultBox.hidden = false;
+
+        if (sector.length < 3 || !zone) {
+          resultBox.className = 'mt-5 rounded-xl alert-preview p-4 text-sm leading-relaxed';
+          heading.className = 'mb-1 font-semibold text-brand-gold';
+          heading.textContent = sector.length < 3
+            ? 'Indica tu sector (mínimo 3 caracteres)'
+            : 'Selecciona una provincia';
+          copy.textContent = 'Necesitamos ambos datos para preparar la verificación de plazas en tu zona.';
+          reserveBtn.hidden = true;
+          (sector.length < 3 ? sectorInput : zoneSelect).focus();
+          return;
+        }
+
+        const nSector = normalizeText(sector);
+        const nZone = normalizeText(zone);
+        const match = reserved.find(
+          (entry) =>
+            normalizeText(entry.sector) === nSector &&
+            normalizeText(entry.zone) === nZone
+        );
+
+        reserveBtn.hidden = false;
+
+        if (match && match.remaining === 0) {
+          resultBox.className = 'mt-5 rounded-xl alert-preview p-4 text-sm leading-relaxed';
+          heading.className = 'mb-1 font-semibold text-brand-gold';
+          heading.textContent = `Alta demanda para ${sector} en ${zone}`;
+          copy.textContent = 'Las 3 plazas figuran ocupadas en este momento. Déjanos tus datos para avisarte en prioridad si se libera un cupo.';
+        } else if (match) {
+          resultBox.className = 'mt-5 rounded-xl border border-brand-mint/35 bg-brand-mint/10 p-4 text-sm leading-relaxed text-brand-ivory';
+          heading.className = 'mb-1 font-semibold text-brand-mint';
+          heading.textContent = `${match.remaining} plaza(s) disponible(s) para ${sector} en ${zone}`;
+          copy.textContent = 'Continúa al formulario para solicitar tu plaza con exclusividad territorial.';
+        } else {
+          resultBox.className = 'mt-5 rounded-xl border border-brand-mint/35 bg-brand-mint/10 p-4 text-sm leading-relaxed text-brand-ivory';
+          heading.className = 'mb-1 font-semibold text-brand-mint';
+          heading.textContent = `Verificación preparada para ${sector} en ${zone}`;
+          copy.textContent = 'Revisaremos las plazas activas (máximo 3 empresas por sector y provincia) y te confirmaremos disponibilidad real al contactarte.';
+        }
+      };
+
+      checkBtn.addEventListener('click', handleCheck);
+
+      sectorInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.isComposing) {
+          e.preventDefault();
+          handleCheck();
+        }
+      });
+
+      reserveBtn.addEventListener('click', () => {
+        const sector = sectorInput.value.trim();
+        const zone = zoneSelect.value.trim();
+        window.dispatchEvent(
+          new CustomEvent('avantia:select-interest', {
+            detail: { interest: 'Captación de clientes', sector, zone },
+          })
+        );
+      });
+    });
+  }
+
+  setupZoneChecker();
+  document.addEventListener('astro:page-load', setupZoneChecker);
+</script>

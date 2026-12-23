@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ContactSection from '../components/ContactSection.astro';
+import siteContent from '../data/site-content.json';
+
+const { home } = siteContent;
+const { hero, services, process } = home;
+---
+
+<Layout title={home.metaTitle} description={home.metaDescription}>
+  <div class="space-y-16 lg:space-y-24">
+    <!-- Hero editorial: 1 solo énfasis itálico + columna lateral sobria de garantías (sin duplicar los servicios de abajo) -->
+    <section class="pt-2 lg:pt-8" aria-labelledby="hero-title">
+      <div class="grid gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:items-end lg:gap-14">
+        <div>
+          <h1
+            id="hero-title"
+            class="mb-5 font-serif text-[2.55rem] sm:text-5xl lg:text-[3.75rem] font-semibold leading-[1.06] tracking-[-0.02em] text-brand-ivory"
+          >{hero.titleBefore}<span class="italic text-brand-gold">{hero.titleHighlight}</span>{hero.titleAfter}</h1>
+
+          <p class="mb-8 max-w-[60ch] text-sm sm:text-base leading-relaxed text-brand-muted">
+            {hero.description}
+          </p>
+
+          <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a
+              href="#contacto"
+              class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-gold px-6 py-3.5 text-sm sm:text-base font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light active:scale-[0.99]"
+            >
+              {hero.primaryCta}
+            </a>
+            <a
+              href="#servicios"
+              class="inline-flex min-h-12 items-center justify-center rounded-xl border border-white/15 bg-brand-surface px-6 py-3.5 text-sm sm:text-base font-medium text-brand-ivory transition-colors hover:border-white/30"
+            >
+              {hero.secondaryCta}
+            </a>
+          </div>
+        </div>
+
+        <!-- Compromisos del estudio en lista abierta con líneas finas (cero cajas extra) -->
+        <aside class="border-t border-white/12 pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8" aria-label="Cómo trabajamos contigo">
+          <ul class="divide-y divide-white/[0.08]">
+            {hero.credibility.map((item) => (
+              <li class="py-3.5 first:pt-0 last:pb-0">
+                <p class="text-sm font-medium text-brand-ivory">{item.title}</p>
+                <p class="mt-0.5 text-xs sm:text-sm leading-relaxed text-brand-muted">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Servicios en retícula editorial abierta (sin "sopa de tarjetas" ni numeración decorativa) -->
+    <section id="servicios" class="scroll-mt-24" aria-labelledby="services-title">
+      <h2 id="services-title" class="mb-7 font-serif text-3xl sm:text-4xl font-semibold text-brand-ivory">
+        {services.title}
+      </h2>
+
+      <div class="grid divide-y divide-white/10 border-y border-white/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+        {services.items.map((service) => (
+          <a
+            href={service.href}
+            class="group flex flex-col justify-between py-7 transition-colors hover:bg-brand-surface/45 md:px-6 md:first:pl-0 md:last:pr-0"
+          >
+            <div>
+              <div class="mb-4 flex items-center justify-between gap-2">
+                <span class="text-xs text-brand-muted">{service.meta}</span>
+                {service.liveDot && (
+                  <span class="inline-flex items-center gap-1.5 rounded-full border border-brand-mint/30 bg-brand-surface px-2.5 py-0.5 text-[11px] font-medium text-brand-mint">
+                    <span class="h-1.5 w-1.5 rounded-full bg-brand-mint" aria-hidden="true"></span>
+                    {service.badge}
+                  </span>
+                )}
+              </div>
+
+              <h3 class="mb-2.5 font-serif text-2xl sm:text-[1.75rem] font-semibold leading-tight text-brand-ivory">
+                {service.title}
+              </h3>
+              <p class="text-sm leading-relaxed text-brand-muted">
+                {service.description}
+              </p>
+            </div>
+
+            <div class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-gold">
+              <span>Ver detalle</span>
+              <svg class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- Proceso secuencial en línea temporal tipográfica abierta (orden real 01 -> 04) -->
+    <section aria-labelledby="process-title">
+      <h2 id="process-title" class="mb-7 font-serif text-3xl sm:text-4xl font-semibold text-brand-ivory">
+        {process.title}
+      </h2>
+
+      <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
+        {process.steps.map((step) => (
+          <li class="border-t border-brand-gold/40 pt-5">
+            <span class="tabular-nums mb-2 block font-serif text-2xl font-semibold text-brand-gold">{step.num}</span>
+            <h3 class="mb-1.5 text-base font-semibold text-brand-ivory">{step.title}</h3>
+            <p class="text-sm leading-relaxed text-brand-muted">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  <ContactSection />
+</Layout>

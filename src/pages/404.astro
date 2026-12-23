@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Página no encontrada | Avantia.Partner"
+  description="La dirección solicitada no existe. Vuelve al inicio para explorar nuestros servicios."
+  hasContactSection={false}
+>
+  <section class="mx-auto flex min-h-[52vh] max-w-xl flex-col items-center justify-center py-12 text-center">
+    <span class="tabular-nums mb-3 font-serif text-6xl font-semibold text-brand-gold">404</span>
+    <h1 class="mb-3 font-serif text-3xl sm:text-4xl font-semibold text-brand-ivory">
+      No encontramos esta página
+    </h1>
+    <p class="mb-7 text-sm sm:text-base text-brand-muted">
+      Puede que la dirección haya cambiado o no exista. Vuelve a la portada para ver todos nuestros servicios.
+    </p>
+    <a
+      href="/"
+      class="inline-flex min-h-12 items-center justify-center rounded-xl bg-brand-gold px-6 py-3 text-sm font-semibold text-brand-bg transition-colors hover:bg-brand-gold-light"
+    >
+      Volver a Inicio
+    </a>
+  </section>
+</Layout>
