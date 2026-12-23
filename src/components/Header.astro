@@ -14,42 +14,28 @@ const { brand } = siteContent;
     <!-- Fila Superior: Emblema y Wordmark SVG + Teléfono Clicable + CTA -->
     <div class="flex items-center justify-between gap-2 sm:gap-3 mb-3">
       {isSubpage ? (
-        <a href="/" class="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none group shrink-0" aria-label="Avantia Partner Inicio">
-          <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="4" width="92" height="92" rx="14" fill="#11242b" stroke="#bfa46f" stroke-width="2.2" />
-            <path d="M17.5 76.5 L42.5 23.5 L61.5 62.5 L55.5 65.5 L42.5 38.5 L24.5 76.5 Z" stroke="#f3f3f6" stroke-width="2.1" stroke-linejoin="round" fill="none" />
-            <path d="M36.5 52.5 L42.5 49.5 L54.5 73.5 L59.5 73.5 L75.5 39.5 L68.5 36.5 L83.5 25.5 L83.5 43.5 L77.5 40.5 L62.5 76.5 L51.5 76.5 Z" stroke="#bfa46f" stroke-width="2.1" stroke-linejoin="round" fill="none" />
-          </svg>
-          <svg class="h-8 sm:h-9 w-auto" viewBox="0 0 218 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 28 L16 5 L28 28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M35 5 L47 28 L59 5" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M66 28 L78 5 L90 28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M99 28 V5 L119 28 V5" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M128 5 H150 M139 5 V28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M159 5 V28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" />
-            <path d="M168 28 L180 5 L192 28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="98" y="51" text-anchor="middle" fill="#5be3c1" font-family="Inter, sans-serif" font-size="15.5" font-weight="500" letter-spacing="5.5">PARTNER</text>
-          </svg>
+        <a href="/" class="flex items-center text-left focus:outline-none group shrink-0" aria-label="Avantia Partner Inicio">
+          <img
+            src="/logo.svg"
+            alt="Avantia.Partner"
+            width="955"
+            height="369"
+            fetchpriority="high"
+            decoding="async"
+            class="h-11 sm:h-12 w-auto"
+          />
         </a>
       ) : (
-        <button type="button" onclick="switchTab('inicio')" class="flex items-center gap-2.5 sm:gap-3 text-left focus:outline-none group shrink-0 cursor-pointer" aria-label="Avantia Partner Inicio">
-          <!-- Monograma SVG Avantia.Partner -->
-          <svg class="w-10 h-10 sm:w-11 sm:h-11 shrink-0" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="4" width="92" height="92" rx="14" fill="#11242b" stroke="#bfa46f" stroke-width="2.2" />
-            <path d="M17.5 76.5 L42.5 23.5 L61.5 62.5 L55.5 65.5 L42.5 38.5 L24.5 76.5 Z" stroke="#f3f3f6" stroke-width="2.1" stroke-linejoin="round" fill="none" />
-            <path d="M36.5 52.5 L42.5 49.5 L54.5 73.5 L59.5 73.5 L75.5 39.5 L68.5 36.5 L83.5 25.5 L83.5 43.5 L77.5 40.5 L62.5 76.5 L51.5 76.5 Z" stroke="#bfa46f" stroke-width="2.1" stroke-linejoin="round" fill="none" />
-          </svg>
-          <!-- Wordmark SVG AVANTIA + PARTNER -->
-          <svg class="h-8 sm:h-9 w-auto" viewBox="0 0 218 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M4 28 L16 5 L28 28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M35 5 L47 28 L59 5" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M66 28 L78 5 L90 28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M99 28 V5 L119 28 V5" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M128 5 H150 M139 5 V28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M159 5 V28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" />
-            <path d="M168 28 L180 5 L192 28" stroke="#f3f3f6" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-            <text x="98" y="51" text-anchor="middle" fill="#5be3c1" font-family="Inter, sans-serif" font-size="15.5" font-weight="500" letter-spacing="5.5">PARTNER</text>
-          </svg>
+        <button type="button" onclick="switchTab('inicio')" class="flex items-center text-left focus:outline-none group shrink-0 cursor-pointer" aria-label="Avantia Partner Inicio">
+          <img
+            src="/logo.svg"
+            alt="Avantia.Partner"
+            width="955"
+            height="369"
+            fetchpriority="high"
+            decoding="async"
+            class="h-11 sm:h-12 w-auto"
+          />
         </button>
       )}
 
