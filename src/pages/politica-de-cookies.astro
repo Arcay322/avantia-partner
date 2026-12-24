@@ -10,7 +10,7 @@ const { brand } = siteContent;
 
 <Layout
   title={`Política de Cookies | ${brand.name}`}
-  description={`Información sobre el uso de cookies técnicas y de medición en ${brand.name}.`}
+  description={`Política de Cookies (LSSI-CE art. 22.2) de ${brand.legalName}: cookies técnicas y de publicidad (Meta Pixel) y gestión del consentimiento.`}
 >
   <Header isSubpage={true} />
 
@@ -21,23 +21,108 @@ const { brand } = siteContent;
       </a>
 
       <h1 class="mb-3 font-serif text-3xl sm:text-5xl font-semibold text-brand-ivory">Política de Cookies</h1>
-      <p class="text-xs sm:text-sm text-brand-muted">Última actualización: diciembre de 2026</p>
+      <p class="text-xs sm:text-sm text-brand-muted">Artículo 22.2 LSSI-CE</p>
 
-      <h2>1. ¿Qué son las cookies?</h2>
+      <h2>1. Quién es el responsable</h2>
       <p>
-        Las cookies y tecnologías similares son pequeños archivos que se guardan en tu dispositivo al visitar un sitio web para permitir su correcto funcionamiento y, en caso de activarse herramientas de analítica o publicidad, medir el rendimiento de campañas.
+        Esta política se aplica al sitio web <a href={brand.siteUrl}>www.avantiapartner.es</a>, cuyo titular es <strong>{brand.legalName}</strong>, con NIF <strong>{brand.taxId}</strong> y domicilio en Alfonso II el Benigno, 07, 46004 València. Puedes contactar en <a href={`mailto:${brand.email}`}>{brand.email}</a>. Se facilita esta información en cumplimiento del artículo 22.2 de la Ley 34/2002, de 11 de julio, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE).
       </p>
 
-      <h2>2. Tipos de cookies utilizadas</h2>
+      <h2>2. Qué son las cookies</h2>
+      <p>
+        Son pequeños archivos que se guardan en tu dispositivo cuando visitas una web. Sirven para que funcione correctamente, para recordar tus elecciones y, si lo aceptas, para medir resultados de publicidad.
+      </p>
+      <p>Según su finalidad pueden ser:</p>
       <ul>
-        <li><strong>Cookies técnicas o necesarias:</strong> Imprescindibles para la navegación básica y la seguridad del sitio web.</li>
-        <li><strong>Cookies de medición o publicitarias (si se activan):</strong> Utilizadas únicamente para medir visitas y envíos de formulario mediante herramientas publicitarias configuradas por {brand.legalName}.</li>
+        <li><strong>Técnicas (necesarias):</strong> permiten usar la web y recordar tu elección sobre las cookies. No necesitan tu consentimiento.</li>
+        <li><strong>De análisis o medición:</strong> miden cómo se usa la web.</li>
+        <li><strong>De publicidad:</strong> sirven para medir el resultado de los anuncios y mostrar publicidad a personas que puedan estar interesadas.</li>
       </ul>
-
-      <h2>3. Desactivación desde el navegador</h2>
       <p>
-        Puedes permitir, bloquear o eliminar las cookies instaladas en tu equipo mediante la configuración de las opciones del navegador que utilices (Chrome, Safari, Firefox o Edge).
+        Según su titular pueden ser <em>propias</em> o <em>de terceros</em>, y según su duración, <em>de sesión</em> o <em>persistentes</em>.
       </p>
+
+      <h2>3. Cookies que usa esta web</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Quién la gestiona</th>
+              <th>Para qué sirve</th>
+              <th>Duración</th>
+              <th>Tipo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>avantia_cookie_consent</code></td>
+              <td>Avantia Partner</td>
+              <td>Guarda tu elección sobre las cookies</td>
+              <td>12 meses (siempre activada)</td>
+              <td>Técnica, necesaria</td>
+            </tr>
+            <tr>
+              <td><code>_fbp</code></td>
+              <td>Meta Platforms Ireland Limited</td>
+              <td>Identifica el navegador para medir y mejorar la publicidad en Facebook e Instagram</td>
+              <td>90 días</td>
+              <td>Publicidad, de terceros</td>
+            </tr>
+            <tr>
+              <td><code>_fbc</code></td>
+              <td>Meta Platforms Ireland Limited</td>
+              <td>Se crea solo si llegas desde un anuncio de Meta, para medir su resultado</td>
+              <td>90 días</td>
+              <td>Publicidad, de terceros</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Las cookies de publicidad <strong>solo se activan si las aceptas</strong>. Si las rechazas, el píxel de Meta no se carga.
+      </p>
+
+      <h2>4. Cómo aceptar, rechazar o configurar las cookies</h2>
+      <p>
+        Al entrar en la web verás un aviso con las opciones <strong>Aceptar todas</strong>, <strong>Rechazar todas</strong> y <strong>Configurar</strong>. Las cookies que no son necesarias solo se instalan si pulsas Aceptar o las activas en Configurar.
+      </p>
+      <p>
+        Puedes cambiar o retirar tu elección en cualquier momento desde el enlace <strong>Configurar cookies</strong>, que está siempre visible en el pie de la página, o pulsando el botón siguiente. También puedes borrar o bloquear las cookies desde los ajustes de tu navegador.
+      </p>
+      <div class="my-4">
+        <button
+          type="button"
+          data-open-cookie-settings
+          class="px-5 py-2.5 rounded-xl bg-brand-gold text-brand-bg text-xs sm:text-sm font-semibold hover:brightness-105 transition-all cursor-pointer"
+        >
+          Configurar cookies
+        </button>
+      </div>
+      <p>
+        Volveremos a preguntarte pasado un tiempo, que no será superior a 24 meses.
+      </p>
+
+      <h2>5. Terceros y transferencias de datos</h2>
+      <p>
+        El píxel de Meta envía a <strong>Meta Platforms Ireland Limited</strong> información sobre tu visita a esta web y sobre las acciones que realizas en ella, como enviar un formulario. Meta puede tratar esa información según sus propias políticas, y puede transferirla a otras empresas de su grupo fuera del Espacio Económico Europeo, como Estados Unidos, amparada en los mecanismos de garantía previstos en el RGPD (como el Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo).
+      </p>
+      <p>
+        Más información en la política de cookies de Meta: <a href="https://www.facebook.com/policies/cookies/" target="_blank" rel="noopener noreferrer">https://www.facebook.com/policies/cookies/</a>
+      </p>
+      <p>No cedemos esta información a ningún otro tercero.</p>
+
+      <h2>6. Cuánto tiempo se conservan</h2>
+      <p>
+        Cada cookie dura el tiempo indicado en la tabla del apartado 3. Tu elección sobre las cookies se guarda durante <strong>12 meses</strong> (dentro del plazo máximo legal de 24 meses).
+      </p>
+
+      <h2>7. Más información</h2>
+      <ul>
+        <li>Cómo tratamos tus datos personales: <a href="/politica-de-privacidad">Política de privacidad</a>.</li>
+        <li>Para ejercer tus derechos: <a href={`mailto:${brand.email}`}>{brand.email}</a>.</li>
+        <li>Si no estás conforme, puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>).</li>
+      </ul>
     </article>
   </main>
 

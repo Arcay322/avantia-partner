@@ -10,7 +10,7 @@ const { brand } = siteContent;
 
 <Layout
   title={`Política de Privacidad | ${brand.name}`}
-  description={`Información sobre el tratamiento de datos personales y derechos RGPD en ${brand.name}.`}
+  description={`Política de Privacidad (RGPD / LOPDGDD) y Aviso Legal de ${brand.legalName}.`}
 >
   <Header isSubpage={true} />
 
@@ -21,39 +21,75 @@ const { brand } = siteContent;
       </a>
 
       <h1 class="mb-3 font-serif text-3xl sm:text-5xl font-semibold text-brand-ivory">Política de Privacidad</h1>
-      <p class="text-xs sm:text-sm text-brand-muted">Última actualización: diciembre de 2026</p>
+      <p class="text-xs sm:text-sm text-brand-muted">RGPD / LOPDGDD y LSSI-CE</p>
 
-      <h2>1. Responsable del tratamiento</h2>
+      <h2>1. Aviso Legal (LSSI-CE art. 10)</h2>
+      <p>
+        En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos identificativos del titular del sitio web:
+      </p>
       <ul>
-        <li><strong>Responsable:</strong> {brand.legalName}</li>
-        <li><strong>NIF / CIF:</strong> {brand.taxId}</li>
-        <li><strong>Dirección:</strong> {brand.address}</li>
-        <li><strong>Email de contacto:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+        <li><strong>Denominación / Nombre comercial:</strong> {brand.legalName}</li>
+        <li><strong>NIF:</strong> {brand.taxId}</li>
+        <li><strong>Domicilio:</strong> {brand.address}</li>
+        <li><strong>Correo electrónico de contacto:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+        <li><strong>Sitio web:</strong> <a href={brand.siteUrl}>www.avantiapartner.es</a></li>
       </ul>
 
-      <h2>2. Datos tratados y finalidad</h2>
+      <h2>2. Política de Privacidad (RGPD / LOPDGDD)</h2>
+
+      <h3>Responsable del tratamiento</h3>
+      <ul>
+        <li><strong>Identidad:</strong> {brand.legalName} ({brand.taxId})</li>
+        <li><strong>Dirección:</strong> Alfonso II el Benigno, 07, 46004 València</li>
+        <li><strong>Correo de contacto y ejercicio de derechos:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+      </ul>
+
+      <h3>¿Qué datos recogemos y a través de qué canales?</h3>
+      <ul>
+        <li>
+          Datos identificativos y de contacto profesional (nombre, empresa, teléfono y, opcionalmente, correo electrónico) recogidos a través del <strong>formulario de contacto web</strong> y, en su caso, <strong>formularios instantáneos de Meta (Lead Ads)</strong>.
+        </li>
+        <li>
+          Datos de navegación/interacción recopilados mediante el <strong>Píxel de Meta</strong> únicamente si el usuario acepta las cookies de marketing.
+        </li>
+      </ul>
+
+      <h3>Finalidades y base jurídica (art. 6 RGPD)</h3>
+      <ul>
+        <li>
+          <strong>Gestión de solicitudes y presupuestos B2B:</strong> Atender consultas de empresas interesadas en diseño/desarrollo web, producción de fotos/vídeos o gestión de campañas publicitarias, y enviar propuestas comerciales. <em>Base legal:</em> Aplicación de medidas precontractuales a petición del interesado (art. 6.1.b) o consentimiento al enviar el formulario (art. 6.1.a).
+        </li>
+        <li>
+          <strong>Prestación del servicio y facturación (si se contrata):</strong> Gestión contractual, administrativa, contable y fiscal. <em>Base legal:</em> Ejecución de contrato (art. 6.1.b) y obligación legal (art. 6.1.c).
+        </li>
+        <li>
+          <strong>Medición y publicidad digital (Píxel de Meta):</strong> Analizar el rendimiento de las campañas y mostrar anuncios relevantes. <em>Base legal:</em> Consentimiento previo otorgado en el banner de cookies (art. 6.1.a).
+        </li>
+      </ul>
+
+      <h3>Plazo de conservación</h3>
+      <ul>
+        <li>
+          <strong>Solicitudes sin contratación:</strong> Durante el tiempo necesario para atender la consulta y realizar el seguimiento comercial, o hasta que el interesado solicite su supresión.
+        </li>
+        <li>
+          <strong>Clientes con relación contractual:</strong> Mientras dure la relación y, posteriormente, durante los plazos legales exigidos (4 años en materia fiscal según los arts. 66 a 70 de la LGT y 6 años en materia mercantil según el art. 30 del Código de Comercio).
+        </li>
+      </ul>
+
+      <h3>Destinatarios y encargados del tratamiento</h3>
       <p>
-        A través del formulario de contacto tratamos los datos identificativos y de contacto facilitados (nombre, empresa, teléfono, email, web actual, servicios de interés y zona/sector) con la única finalidad de atender tu solicitud y enviarte una propuesta comercial sin compromiso.
+        No se cederán datos a terceros salvo obligación legal. Podrán acceder a ellos proveedores que actúan como encargados del tratamiento bajo contrato (art. 28 RGPD), como asesoría fiscal/contable, proveedores de alojamiento web/correo, colaboradores externos vinculados a la ejecución del servicio y <strong>Meta Platforms</strong> (para campañas y medición publicitaria).
       </p>
 
-      <h2>3. Base jurídica</h2>
+      <h3>Transferencias internacionales</h3>
       <p>
-        La base legal del tratamiento es el consentimiento expreso del usuario al marcar la casilla de aceptación (art. 6.1.a RGPD) y la aplicación de medidas precontractuales a petición propia (art. 6.1.b RGPD).
+        El uso de herramientas de <strong>Meta Platforms</strong> (Píxel de Meta o formularios publicitarios) puede implicar transferencias internacionales de datos fuera del Espacio Económico Europeo (por ejemplo, a EE. UU.), amparadas en los mecanismos de garantía previstos en el RGPD (como el Marco de Privacidad de Datos UE-EE. UU. o cláusulas contractuales tipo).
       </p>
 
-      <h2>4. Conservación de los datos</h2>
+      <h3>Derechos del interesado</h3>
       <p>
-        Los datos se conservarán durante el tiempo estrictamente necesario para responder a tu solicitud y, en caso de relación comercial, durante los plazos legalmente exigibles.
-      </p>
-
-      <h2>5. Destinatarios y encargados</h2>
-      <p>
-        No se ceden datos a terceros salvo obligación legal o proveedores tecnológicos necesarios para prestar el servicio (por ejemplo, alojamiento web o Google Workspace/Sheets para el registro interno de solicitudes).
-      </p>
-
-      <h2>6. Derechos del usuario</h2>
-      <p>
-        Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a <a href={`mailto:${brand.email}`}>{brand.email}</a>. Asimismo, puedes presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).
+        Puedes ejercer tus derechos de <strong>acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad</strong>, así como retirar el consentimiento en cualquier momento, escribiendo a <a href={`mailto:${brand.email}`}>{brand.email}</a>. También tienes derecho a presentar una reclamación ante la <strong>Agencia Española de Protección de Datos</strong> (<a href="https://www.aepd.es" target="_blank" rel="noopener noreferrer">www.aepd.es</a>) si consideras que tus derechos no se han atendido correctamente.
       </p>
     </article>
   </main>

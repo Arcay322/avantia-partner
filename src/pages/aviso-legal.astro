@@ -10,7 +10,7 @@ const { brand } = siteContent;
 
 <Layout
   title={`Aviso Legal | ${brand.name}`}
-  description={`Información legal, datos identificativos y condiciones de uso de ${brand.name}.`}
+  description={`Aviso Legal (LSSI-CE art. 10) e información identificativa de ${brand.legalName}.`}
 >
   <Header isSubpage={true} />
 
@@ -21,23 +21,24 @@ const { brand } = siteContent;
       </a>
 
       <h1 class="mb-3 font-serif text-3xl sm:text-5xl font-semibold text-brand-ivory">Aviso Legal</h1>
-      <p class="text-xs sm:text-sm text-brand-muted">Última actualización: diciembre de 2026</p>
+      <p class="text-xs sm:text-sm text-brand-muted">LSSI-CE art. 10</p>
 
       <h2>1. Datos identificativos</h2>
       <p>
-        En cumplimiento del deber de información recogido en el artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se facilitan los siguientes datos:
+        En cumplimiento del artículo 10 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa de los datos identificativos del titular del sitio web:
       </p>
       <ul>
-        <li><strong>Titular / Marca comercial:</strong> {brand.legalName}</li>
-        <li><strong>NIF / CIF:</strong> {brand.taxId}</li>
+        <li><strong>Denominación / Nombre comercial:</strong> {brand.legalName}</li>
+        <li><strong>NIF:</strong> {brand.taxId}</li>
         <li><strong>Domicilio:</strong> {brand.address}</li>
-        <li><strong>Correo electrónico:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a></li>
-        <li><strong>Teléfono:</strong> {brand.phoneDisplay}</li>
+        <li><strong>Correo electrónico de contacto:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a></li>
+        <li><strong>Teléfono:</strong> <a href={`tel:${brand.phoneHref}`}>{brand.phoneDisplay}</a></li>
+        <li><strong>Sitio web:</strong> <a href={brand.siteUrl}>www.avantiapartner.es</a></li>
       </ul>
 
       <h2>2. Objeto y ámbito de aplicación</h2>
       <p>
-        El presente sitio web tiene por objeto ofrecer información sobre servicios de diseño web, publicidad visual y campañas de captación de clientes, así como facilitar el contacto comercial con posibles clientes.
+        El presente sitio web tiene por objeto ofrecer información sobre los servicios B2B de diseño y desarrollo web, producción de fotografía y vídeo, y gestión de campañas publicitarias de {brand.legalName}, así como facilitar el contacto comercial y la solicitud de presupuestos.
       </p>
 
       <h2>3. Propiedad intelectual e industrial</h2>
@@ -50,7 +51,12 @@ const { brand } = siteContent;
         {brand.legalName} no se hace responsable del uso indebido que terceros realicen de la información publicada ni de los contenidos de sitios web externos enlazados.
       </p>
 
-      <h2>5. Legislación aplicable</h2>
+      <h2>5. Protección de datos y cookies</h2>
+      <p>
+        El tratamiento de datos personales y el uso de cookies se regulan en nuestra <a href="/politica-de-privacidad">Política de Privacidad</a> y en nuestra <a href="/politica-de-cookies">Política de Cookies</a>.
+      </p>
+
+      <h2>6. Legislación aplicable</h2>
       <p>
         Las presentes condiciones se rigen por la legislación española. Para cualquier controversia, las partes se someterán a los juzgados y tribunales que correspondan conforme a derecho.
       </p>

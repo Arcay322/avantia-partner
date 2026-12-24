@@ -1,0 +1,241 @@
+---
+const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID || '';
+---
+
+<!-- Banner de Consentimiento de Cookies -->
+<aside
+  id="cookie-banner"
+  role="region"
+  aria-label="Aviso de cookies"
+  class="fixed bottom-[68px] left-0 right-0 z-[55] hidden px-3"
+>
+  <div class="max-w-3xl mx-auto card-surface rounded-2xl p-4 sm:p-5 border border-white/15 shadow-2xl">
+    <div class="flex flex-col gap-3 sm:gap-4">
+      <div class="text-xs sm:text-sm text-brand-muted leading-relaxed">
+        <strong class="text-brand-ivory font-semibold block mb-1">Usamos cookies</strong>
+        Utilizamos cookies técnicas necesarias para que la web funcione y, solo si lo aceptas, cookies de publicidad (Píxel de Meta) para medir y mejorar nuestras campañas. Puedes consultar más detalles en nuestra
+        <a href="/politica-de-cookies" class="text-brand-gold underline hover:text-brand-ivory">Política de cookies</a>.
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <button
+          type="button"
+          id="cookie-accept-all"
+          class="py-2.5 px-4 rounded-xl bg-brand-gold text-brand-bg font-semibold text-xs sm:text-sm hover:brightness-105 transition-all cursor-pointer"
+        >
+          Aceptar todas
+        </button>
+        <button
+          type="button"
+          id="cookie-reject-all"
+          class="py-2.5 px-4 rounded-xl bg-brand-bg border border-white/15 text-brand-ivory font-medium text-xs sm:text-sm hover:border-white/30 transition-all cursor-pointer"
+        >
+          Rechazar todas
+        </button>
+        <button
+          type="button"
+          id="cookie-open-config"
+          class="py-2.5 px-4 rounded-xl bg-brand-surface border border-white/10 text-brand-muted hover:text-brand-ivory hover:border-white/25 font-medium text-xs sm:text-sm transition-all cursor-pointer"
+        >
+          Configurar
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Modal de Configuración de Cookies -->
+<div
+  id="cookie-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cookie-modal-title"
+  class="fixed inset-0 z-[60] bg-black/75 backdrop-blur-sm hidden items-center justify-center p-4"
+>
+  <div class="card-surface rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-white/15">
+    <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+      <h3 id="cookie-modal-title" class="font-serif text-2xl font-semibold text-brand-ivory">Configurar cookies</h3>
+      <button
+        type="button"
+        id="cookie-modal-close"
+        aria-label="Cerrar configuración de cookies"
+        class="w-8 h-8 rounded-lg bg-brand-bg text-brand-muted hover:text-brand-ivory flex items-center justify-center cursor-pointer"
+      >
+        ✕
+      </button>
+    </div>
+
+    <div class="space-y-4 text-xs sm:text-sm text-brand-muted leading-relaxed">
+      <p>
+        Puedes elegir qué categorías de cookies permites. Las cookies de publicidad solo se activan si das tu consentimiento; si las rechazas, el Píxel de Meta no se carga.
+      </p>
+
+      <div class="rounded-xl bg-brand-bg/90 border border-white/10 p-3.5 flex items-start justify-between gap-3">
+        <div>
+          <strong class="text-brand-ivory block text-xs sm:text-sm mb-0.5">Cookies técnicas (necesarias)</strong>
+          <span class="text-[11px] sm:text-xs text-brand-muted">
+            Guardan tu elección de consentimiento (<code>avantia_cookie_consent</code>) y permiten el funcionamiento básico del sitio.
+          </span>
+        </div>
+        <span class="shrink-0 text-[11px] font-semibold text-brand-mint uppercase tracking-wider pt-0.5">Siempre activas</span>
+      </div>
+
+      <label class="rounded-xl bg-brand-bg/90 border border-white/10 p-3.5 flex items-start justify-between gap-3 cursor-pointer">
+        <div>
+          <strong class="text-brand-ivory block text-xs sm:text-sm mb-0.5">Cookies de publicidad (Meta Pixel)</strong>
+          <span class="text-[11px] sm:text-xs text-brand-muted">
+            Cookies de terceros (<code>_fbp</code>, <code>_fbc</code>) de Meta Platforms Ireland Limited para medir el rendimiento de los anuncios.
+          </span>
+        </div>
+        <input
+          type="checkbox"
+          id="cookie-toggle-marketing"
+          class="mt-1 h-4 w-4 shrink-0 rounded border-white/25 bg-brand-surface text-brand-gold focus:ring-brand-gold cursor-pointer"
+        />
+      </label>
+    </div>
+
+    <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-end gap-2">
+      <button
+        type="button"
+        id="cookie-modal-reject"
+        class="px-3.5 py-2 rounded-xl bg-brand-bg border border-white/15 text-brand-ivory text-xs font-medium hover:border-white/30 transition-all cursor-pointer"
+      >
+        Rechazar todas
+      </button>
+      <button
+        type="button"
+        id="cookie-modal-save"
+        class="px-3.5 py-2 rounded-xl bg-brand-surface border border-brand-mint/40 text-brand-mint text-xs font-semibold hover:border-brand-mint transition-all cursor-pointer"
+      >
+        Guardar selección
+      </button>
+      <button
+        type="button"
+        id="cookie-modal-accept"
+        class="px-4 py-2 rounded-xl bg-brand-gold text-brand-bg text-xs font-semibold hover:brightness-105 transition-all cursor-pointer"
+      >
+        Aceptar todas
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline define:vars={{ metaPixelId }}>
+  (function initCookieConsent() {
+    const STORAGE_KEY = 'avantia_cookie_consent';
+    const MAX_AGE_SECONDS = 31536000; // 12 meses (máximo legal AEPD 24 meses)
+    let pixelLoaded = false;
+
+    const banner = document.getElementById('cookie-banner');
+    const modal = document.getElementById('cookie-modal');
+    const marketingToggle = document.getElementById('cookie-toggle-marketing');
+
+    function loadMetaPixel() {
+      if (!metaPixelId || pixelLoaded) return;
+      pixelLoaded = true;
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      window.fbq('init', metaPixelId);
+      window.fbq('track', 'PageView');
+    }
+
+    function readConsent() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed.expiresAt === 'number' && Date.now() > parsed.expiresAt) {
+          localStorage.removeItem(STORAGE_KEY);
+          return null;
+        }
+        return parsed;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveConsent(marketing) {
+      const value = {
+        necessary: true,
+        marketing: Boolean(marketing),
+        updatedAt: Date.now(),
+        expiresAt: Date.now() + MAX_AGE_SECONDS * 1000,
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+      } catch {}
+      const secureFlag = window.location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${STORAGE_KEY}=${encodeURIComponent(marketing ? 'all' : 'necessary')}; Max-Age=${MAX_AGE_SECONDS}; Path=/; SameSite=Lax${secureFlag}`;
+
+      if (value.marketing) {
+        loadMetaPixel();
+      }
+      hideBanner();
+      closeCookieModal();
+    }
+
+    function showBanner() {
+      if (banner) banner.classList.remove('hidden');
+    }
+
+    function hideBanner() {
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function openCookieModal() {
+      const current = readConsent();
+      if (marketingToggle) {
+        marketingToggle.checked = Boolean(current && current.marketing);
+      }
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeCookieModal() {
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    document.getElementById('cookie-accept-all')?.addEventListener('click', () => saveConsent(true));
+    document.getElementById('cookie-reject-all')?.addEventListener('click', () => saveConsent(false));
+    document.getElementById('cookie-open-config')?.addEventListener('click', openCookieModal);
+
+    document.getElementById('cookie-modal-close')?.addEventListener('click', closeCookieModal);
+    document.getElementById('cookie-modal-reject')?.addEventListener('click', () => saveConsent(false));
+    document.getElementById('cookie-modal-accept')?.addEventListener('click', () => saveConsent(true));
+    document.getElementById('cookie-modal-save')?.addEventListener('click', () => {
+      saveConsent(Boolean(marketingToggle && marketingToggle.checked));
+    });
+
+    modal?.addEventListener('click', (e) => {
+      if (e.target === modal) closeCookieModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCookieModal();
+    });
+
+    document.querySelectorAll('[data-open-cookie-settings]').forEach((el) => {
+      el.addEventListener('click', openCookieModal);
+    });
+
+    window.openCookieSettings = openCookieModal;
+
+    const existing = readConsent();
+    if (!existing) {
+      showBanner();
+    } else if (existing.marketing) {
+      loadMetaPixel();
+    }
+  })();
+</script>

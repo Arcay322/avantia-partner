@@ -1,7 +1,7 @@
 {
   "brand": {
     "name": "Avantia.Partner",
-    "legalName": "Avantia.Partner",
+    "legalName": "Avantia Partner",
     "phoneDisplay": "640 80 14 13",
     "phoneHref": "+34640801413",
     "whatsappNumber": "34640801413",
@@ -9,8 +9,8 @@
     "email": "administracion@avantiapartner.es",
     "location": "Operamos desde Valencia para toda España.",
     "siteUrl": "https://www.avantiapartner.es",
-    "taxId": "[PENDIENTE CIF/NIF]",
-    "address": "[PENDIENTE DIRECCIÓN FISCAL, VALENCIA]"
+    "taxId": "ES48409411T",
+    "address": "Alfonso II el Benigno, 07, 46004 València (España)"
   },
   "navigation": [
     { "id": "inicio", "label": "Inicio", "shortLabel": "Inicio", "href": "/" },

@@ -1,5 +1,6 @@
 ---
 import siteContent from '../data/site-content.json';
+import CookieConsent from '../components/CookieConsent.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -20,7 +21,6 @@ const canonicalUrl = canonical
   ? new URL(canonical, siteUrl).toString()
   : new URL(Astro.url.pathname, siteUrl).toString();
 const ogImageUrl = new URL('/og-image.png', siteUrl).toString();
-const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID || '';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -83,23 +83,9 @@ const schema = {
 
     <!-- Datos estructurados SEO -->
     <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-
-    {metaPixelId && (
-      <script is:inline define:vars={{ metaPixelId }}>
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window, document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
-        fbq('init', metaPixelId);
-        fbq('track', 'PageView');
-      </script>
-    )}
   </head>
   <body class="bg-brand-bg text-brand-ivory antialiased selection:bg-brand-gold selection:text-brand-bg">
     <slot />
+    <CookieConsent />
   </body>
 </html>
